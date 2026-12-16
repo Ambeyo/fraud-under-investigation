@@ -6,9 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fraud: Under Investigation</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -18,10 +16,8 @@
       color: #202b38;
     }
 
-    button {
-      font: inherit;
-      cursor: pointer;
-    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
 
     .screen {
       display: none;
@@ -70,8 +66,7 @@
       margin: 0 auto;
     }
 
-    .primary-button,
-    .secondary-button {
+    .primary-button, .secondary-button {
       padding: 15px 20px;
       border: 1px solid #26384b;
       border-radius: 2px;
@@ -88,8 +83,11 @@
       color: #26384b;
     }
 
-    button:hover {
-      opacity: 0.85;
+    button:hover:not(:disabled) { opacity: .85; }
+
+    button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
     }
 
     .content-screen {
@@ -98,16 +96,14 @@
     }
 
     .content-panel {
-      width: min(520px, 100%);
+      width: min(600px, 100%);
       margin: auto;
       padding: 32px;
       background: white;
       border: 1px solid #d8d8d3;
     }
 
-    .content-panel h2 {
-      margin-top: 0;
-    }
+    .content-panel h2 { margin-top: 0; }
 
     .content-panel p {
       color: #65717c;
@@ -120,20 +116,65 @@
       margin: 8px 0 16px;
       border: 1px solid #c9ced2;
       border-radius: 2px;
-      font: inherit;
     }
 
-    .content-panel button {
-      width: 100%;
-      margin-top: 10px;
-    }
+    .content-panel button { width: 100%; margin-top: 10px; }
 
     .back-button {
-      margin-top: 16px;
       padding: 10px;
       border: none;
       background: transparent;
       color: #526273;
+    }
+
+    .invite-code {
+      margin: 20px 0;
+      padding: 18px;
+      background: #f4f3ef;
+      border: 1px solid #d8d8d3;
+      text-align: center;
+    }
+
+    .invite-code strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 30px;
+      letter-spacing: 5px;
+    }
+
+    .player-count {
+      margin: 22px 0 12px;
+      font-weight: bold;
+    }
+
+    .player-list {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .player-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 12px;
+      margin-bottom: 8px;
+      background: #f4f3ef;
+      border: 1px solid #e0e0da;
+    }
+
+    .host-label {
+      color: #a17a35;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .lobby-message {
+      min-height: 20px;
+      margin-top: 14px;
+      color: #65717c;
+      font-size: 14px;
     }
 
     .placeholder {
@@ -146,141 +187,233 @@
     }
 
     @media (max-width: 600px) {
-      .screen {
-        padding: 24px 16px;
-      }
-
-      .content-panel {
-        padding: 24px;
-      }
+      .screen { padding: 24px 16px; }
+      .content-panel { padding: 24px; }
     }
   </style>
 </head>
 <body>
 
-  <main>
-    <section id="main-menu" class="screen active">
-      <div class="menu-content">
-        <div class="eyebrow">A Forensic Accounting Mystery</div>
-        <h1>Fraud: Under Investigation</h1>
-        <p class="tagline">
-          Investigate the evidence. Connect the pieces. Expose the fraud.
-        </p>
+<main>
 
-        <div class="menu-buttons">
-          <button class="primary-button" onclick="showScreen('create-game')">
-            Create Game
-          </button>
-          <button class="secondary-button" onclick="showScreen('join-game')">
-            Join Game
-          </button>
-          <button class="secondary-button" onclick="showScreen('how-to-play')">
-            How to Play
-          </button>
-          <button class="secondary-button" onclick="showScreen('about-game')">
-            About the Game
-          </button>
-        </div>
+  <section id="main-menu" class="screen active">
+    <div class="menu-content">
+      <div class="eyebrow">A Forensic Accounting Mystery</div>
+      <h1>Fraud: Under Investigation</h1>
+      <p class="tagline">
+        Investigate the evidence. Connect the pieces. Expose the fraud.
+      </p>
+
+      <div class="menu-buttons">
+        <button class="primary-button" onclick="showScreen('create-game')">Create Game</button>
+        <button class="secondary-button" onclick="showScreen('join-game')">Join Game</button>
+        <button class="secondary-button" onclick="showScreen('how-to-play')">How to Play</button>
+        <button class="secondary-button" onclick="showScreen('about-game')">About the Game</button>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="create-game" class="screen content-screen">
-      <div class="content-panel">
-        <h2>Create a Game</h2>
-        <p>Start a new investigation and invite other players to join.</p>
+  <section id="create-game" class="screen content-screen">
+    <div class="content-panel">
+      <h2>Create a Game</h2>
+      <p>Enter the name you want other players to see.</p>
 
-        <label for="host-name">Your Player Name</label>
-        <input id="host-name" type="text" placeholder="Enter your name">
+      <label for="host-name">Your Player Name</label>
+      <input id="host-name" type="text" maxlength="20" placeholder="Enter your name">
 
-        <button class="primary-button" onclick="createGame()">
-          Continue
-        </button>
+      <button class="primary-button" onclick="createGame()">Create Lobby</button>
+      <button class="back-button" onclick="showScreen('main-menu')">Back to Main Menu</button>
+    </div>
+  </section>
 
-        <button class="back-button" onclick="showScreen('main-menu')">
-          Back to Main Menu
-        </button>
+  <section id="lobby" class="screen content-screen">
+    <div class="content-panel">
+      <h2>Game Lobby</h2>
+      <p>Invite other players to join your investigation.</p>
+
+      <div class="invite-code">
+        Invitation Code
+        <strong id="code-display">------</strong>
       </div>
-    </section>
 
-    <section id="join-game" class="screen content-screen">
-      <div class="content-panel">
-        <h2>Join a Game</h2>
-        <p>Enter your name and the invitation code provided by the host.</p>
+      <div class="player-count" id="player-count">Players (1/8)</div>
+      <ul class="player-list" id="player-list"></ul>
 
-        <label for="join-name">Your Player Name</label>
-        <input id="join-name" type="text" placeholder="Enter your name">
+      <button class="secondary-button" id="add-player-button" onclick="addPlayer()">
+        + Add Sample Player
+      </button>
 
-        <label for="invite-code">Invitation Code</label>
-        <input id="invite-code" type="text" placeholder="Enter invitation code">
+      <p class="lobby-message" id="lobby-message">
+        Waiting for at least one more player.
+      </p>
 
-        <button class="primary-button" onclick="joinGame()">
-          Join Game
-        </button>
+      <button class="primary-button" id="start-button" onclick="startGame()" disabled>
+        Start Game
+      </button>
 
-        <button class="back-button" onclick="showScreen('main-menu')">
-          Back to Main Menu
-        </button>
+      <button class="back-button" onclick="leaveLobby()">Leave Lobby</button>
+    </div>
+  </section>
+
+  <section id="join-game" class="screen content-screen">
+    <div class="content-panel">
+      <h2>Join a Game</h2>
+      <p>Enter your name and the invitation code provided by the host.</p>
+
+      <label for="join-name">Your Player Name</label>
+      <input id="join-name" type="text" placeholder="Enter your name">
+
+      <label for="invite-code">Invitation Code</label>
+      <input id="invite-code" type="text" placeholder="Enter invitation code">
+
+      <button class="primary-button" onclick="joinGame()">Join Game</button>
+      <button class="back-button" onclick="showScreen('main-menu')">Back to Main Menu</button>
+    </div>
+  </section>
+
+  <section id="how-to-play" class="screen content-screen">
+    <div class="content-panel">
+      <h2>How to Play</h2>
+      <p>Learn the rules of the investigation before starting a game.</p>
+      <div class="placeholder">Game instructions will be added here.</div>
+      <button class="back-button" onclick="showScreen('main-menu')">Back to Main Menu</button>
+    </div>
+  </section>
+
+  <section id="about-game" class="screen content-screen">
+    <div class="content-panel">
+      <h2>About the Game</h2>
+      <p>
+        A forensic accounting mystery where players investigate a suspicious
+        situation, examine evidence, and work to uncover the truth behind
+        the missing money.
+      </p>
+      <button class="back-button" onclick="showScreen('main-menu')">Back to Main Menu</button>
+    </div>
+  </section>
+
+  <section id="game-screen" class="screen content-screen">
+    <div class="content-panel">
+      <h2>Investigation Starting</h2>
+      <p id="game-player-summary"></p>
+      <div class="placeholder">
+        The investigation board and gameplay will be built next.
       </div>
-    </section>
+      <button class="back-button" onclick="showScreen('main-menu')">Return to Main Menu</button>
+    </div>
+  </section>
 
-    <section id="how-to-play" class="screen content-screen">
-      <div class="content-panel">
-        <h2>How to Play</h2>
-        <p>Learn the rules of the investigation before starting a game.</p>
-        <div class="placeholder">Game instructions will be added here.</div>
-        <button class="back-button" onclick="showScreen('main-menu')">
-          Back to Main Menu
-        </button>
-      </div>
-    </section>
+</main>
 
-    <section id="about-game" class="screen content-screen">
-      <div class="content-panel">
-        <h2>About the Game</h2>
-        <p>
-          A forensic accounting mystery where players investigate a
-          suspicious situation, examine evidence, and work to uncover
-          the truth behind the missing money.
-        </p>
-        <button class="back-button" onclick="showScreen('main-menu')">
-          Back to Main Menu
-        </button>
-      </div>
-    </section>
-  </main>
+<script>
+  let players = [];
+  let invitationCode = '';
 
-  <script>
-    function showScreen(screenId) {
-      document.querySelectorAll('.screen').forEach(screen => {
-        screen.classList.remove('active');
-      });
+  function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(screen => {
+      screen.classList.remove('active');
+    });
+    document.getElementById(screenId).classList.add('active');
+  }
 
-      document.getElementById(screenId).classList.add('active');
+  function createGame() {
+    const name = document.getElementById('host-name').value.trim();
+
+    if (!name) {
+      alert('Please enter your player name.');
+      return;
     }
 
-    function createGame() {
-      const name = document.getElementById('host-name').value.trim();
+    players = [{ name: name, host: true }];
+    invitationCode = Math.random().toString(36).substring(2, 8).toUpperCase();
 
-      if (!name) {
-        alert('Please enter your player name.');
-        return;
+    document.getElementById('code-display').textContent = invitationCode;
+
+    updateLobby();
+    showScreen('lobby');
+  }
+
+  function addPlayer() {
+    if (players.length >= 8) return;
+
+    const number = players.length;
+    let sampleName = 'Player ' + (number + 1);
+
+    while (players.some(player =>
+      player.name.trim().toLowerCase() === sampleName.toLowerCase()
+    )) {
+      sampleName = 'Guest ' + (number + 1);
+    }
+
+    players.push({ name: sampleName, host: false });
+    updateLobby();
+  }
+
+  function updateLobby() {
+    const list = document.getElementById('player-list');
+    list.innerHTML = '';
+
+    players.forEach(player => {
+      const item = document.createElement('li');
+      const name = document.createElement('span');
+      name.textContent = player.name;
+
+      item.appendChild(name);
+
+      if (player.host) {
+        const label = document.createElement('span');
+        label.className = 'host-label';
+        label.textContent = 'Host';
+        item.appendChild(label);
       }
 
-      alert('The game lobby will be built in the next stage.');
+      list.appendChild(item);
+    });
+
+    document.getElementById('player-count').textContent =
+      `Players (${players.length}/8)`;
+
+    document.getElementById('add-player-button').disabled =
+      players.length >= 8;
+
+    document.getElementById('start-button').disabled =
+      players.length < 2;
+
+    document.getElementById('lobby-message').textContent =
+      players.length < 2
+        ? 'Waiting for at least one more player.'
+        : 'Ready! The host can start the game.';
+  }
+
+  function startGame() {
+    if (players.length < 2) return;
+
+    document.getElementById('game-player-summary').textContent =
+      players.length + ' players are ready for the investigation.';
+
+    showScreen('game-screen');
+  }
+
+  function leaveLobby() {
+    if (confirm('Are you sure you want to leave this lobby?')) {
+      players = [];
+      invitationCode = '';
+      showScreen('main-menu');
+    }
+  }
+
+  function joinGame() {
+    const name = document.getElementById('join-name').value.trim();
+    const code = document.getElementById('invite-code').value.trim();
+
+    if (!name || !code) {
+      alert('Please enter your name and invitation code.');
+      return;
     }
 
-    function joinGame() {
-      const name = document.getElementById('join-name').value.trim();
-      const code = document.getElementById('invite-code').value.trim();
-
-      if (!name || !code) {
-        alert('Please enter your name and invitation code.');
-        return;
-      }
-
-      alert('The join game feature will be built in the next stage.');
-    }
-  </script>
+    alert('Joining another device is not available in this demonstration prototype yet.');
+  }
+</script>
 
 </body>
 </html>
