@@ -2,418 +2,885 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fraud: Under Investigation</title>
-  <style>
-    * { box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fraud: Under Investigation</title>
+<style>
+* { box-sizing: border-box; }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Arial, sans-serif;
-      background: #f4f3ef;
-      color: #202b38;
-    }
+body {
+  margin: 0;
+  background: #f4f3ef;
+  color: #253448;
+  font-family: Arial, sans-serif;
+}
 
-    button, input { font: inherit; }
-    button { cursor: pointer; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .45; cursor: not-allowed; }
 
-    .screen {
-      display: none;
-      min-height: 100vh;
-      padding: 40px 24px;
-    }
+.screen { display: none; min-height: 100vh; padding: 30px 20px; }
+.screen.active { display: flex; }
 
-    .screen.active {
-      display: flex;
-    }
+#main-menu {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
 
-    #main-menu {
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
+.menu-content { width: min(620px, 100%); }
 
-    .menu-content {
-      width: min(600px, 100%);
-    }
+.eyebrow {
+  color: #a17a35;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
 
-    .eyebrow {
-      color: #a17a35;
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
+h1 {
+  margin: 18px 0 10px;
+  font-size: clamp(36px, 7vw, 64px);
+  line-height: 1.05;
+}
 
-    h1 {
-      margin: 16px 0 10px;
-      font-size: clamp(36px, 7vw, 64px);
-      line-height: 1.05;
-    }
+.tagline { color: #65717c; margin-bottom: 36px; line-height: 1.6; }
 
-    .tagline {
-      color: #65717c;
-      margin-bottom: 36px;
-      line-height: 1.6;
-    }
+.menu-buttons {
+  display: grid;
+  gap: 12px;
+  width: min(330px, 100%);
+  margin: auto;
+}
 
-    .menu-buttons {
-      display: grid;
-      gap: 12px;
-      width: min(320px, 100%);
-      margin: 0 auto;
-    }
+.primary-button, .secondary-button {
+  padding: 14px 18px;
+  border: 1px solid #26384b;
+  border-radius: 2px;
+  font-weight: bold;
+}
 
-    .primary-button, .secondary-button {
-      padding: 15px 20px;
-      border: 1px solid #26384b;
-      border-radius: 2px;
-      font-weight: bold;
-    }
+.primary-button { background: #26384b; color: white; }
+.secondary-button { background: transparent; color: #26384b; }
+button:hover:not(:disabled) { opacity: .85; }
 
-    .primary-button {
-      background: #26384b;
-      color: white;
-    }
+.content-screen { flex-direction: column; align-items: center; }
 
-    .secondary-button {
-      background: transparent;
-      color: #26384b;
-    }
+.content-panel {
+  width: min(600px, 100%);
+  margin: auto;
+  padding: 30px;
+  background: white;
+  border: 1px solid #d8d8d3;
+}
 
-    button:hover:not(:disabled) { opacity: .85; }
+.content-panel h2 { margin-top: 0; }
+.content-panel p { color: #65717c; line-height: 1.6; }
 
-    button:disabled {
-      opacity: .4;
-      cursor: not-allowed;
-    }
+.content-panel input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 16px;
+  border: 1px solid #c9ced2;
+}
 
-    .content-screen {
-      flex-direction: column;
-      align-items: center;
-    }
+.content-panel button { width: 100%; margin-top: 10px; }
 
-    .content-panel {
-      width: min(600px, 100%);
-      margin: auto;
-      padding: 32px;
-      background: white;
-      border: 1px solid #d8d8d3;
-    }
+.back-button {
+  border: none;
+  background: transparent;
+  color: #526273;
+  padding: 10px;
+}
 
-    .content-panel h2 { margin-top: 0; }
+.invite-code {
+  margin: 20px 0;
+  padding: 18px;
+  background: #f4f3ef;
+  border: 1px solid #d8d8d3;
+  text-align: center;
+}
 
-    .content-panel p {
-      color: #65717c;
-      line-height: 1.6;
-    }
+.invite-code strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 30px;
+  letter-spacing: 5px;
+}
 
-    .content-panel input {
-      width: 100%;
-      padding: 13px;
-      margin: 8px 0 16px;
-      border: 1px solid #c9ced2;
-      border-radius: 2px;
-    }
+.player-list { padding: 0; list-style: none; }
+.player-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px;
+  margin-bottom: 8px;
+  background: #f4f3ef;
+  border: 1px solid #e0e0da;
+}
 
-    .content-panel button { width: 100%; margin-top: 10px; }
+.host-label { color: #a17a35; font-size: 12px; font-weight: bold; }
+.lobby-message { min-height: 20px; font-size: 14px; }
 
-    .back-button {
-      padding: 10px;
-      border: none;
-      background: transparent;
-      color: #526273;
-    }
+.placeholder {
+  padding: 24px;
+  margin-top: 20px;
+  background: #f4f3ef;
+  border: 1px dashed #b8b8b0;
+  text-align: center;
+  color: #65717c;
+}
 
-    .invite-code {
-      margin: 20px 0;
-      padding: 18px;
-      background: #f4f3ef;
-      border: 1px solid #d8d8d3;
-      text-align: center;
-    }
+/* GAME BOARD */
 
-    .invite-code strong {
-      display: block;
-      margin-top: 8px;
-      font-size: 30px;
-      letter-spacing: 5px;
-    }
+#game-screen {
+  display: none;
+  padding: 18px;
+}
 
-    .player-count {
-      margin: 22px 0 12px;
-      font-weight: bold;
-    }
+#game-screen.active { display: block; }
 
-    .player-list {
-      padding: 0;
-      margin: 0;
-      list-style: none;
-    }
+.game-shell { width: min(1500px, 100%); margin: auto; }
 
-    .player-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 12px;
-      margin-bottom: 8px;
-      background: #f4f3ef;
-      border: 1px solid #e0e0da;
-    }
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
 
-    .host-label {
-      color: #a17a35;
-      font-size: 12px;
-      font-weight: bold;
-      text-transform: uppercase;
-    }
+.game-header h2 { margin: 0; font-size: 22px; }
 
-    .lobby-message {
-      min-height: 20px;
-      margin-top: 14px;
-      color: #65717c;
-      font-size: 14px;
-    }
+.turn-message {
+  padding: 12px 16px;
+  background: #e7eee8;
+  border: 1px solid #aabdaf;
+  color: #294b3a;
+  font-weight: bold;
+}
 
-    .placeholder {
-      margin-top: 20px;
-      padding: 24px;
-      background: #f4f3ef;
-      border: 1px dashed #b8b8b0;
-      text-align: center;
-      color: #65717c;
-    }
+.game-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 14px;
+  align-items: start;
+}
 
-    @media (max-width: 600px) {
-      .screen { padding: 24px 16px; }
-      .content-panel { padding: 24px; }
-    }
-  </style>
+.board-frame {
+  padding: 8px;
+  background: white;
+  border: 1px solid #c8c8c0;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  grid-template-rows: repeat(11, minmax(42px, 1fr));
+  gap: 3px;
+  min-height: 570px;
+  background: #26384b;
+  padding: 5px;
+}
+
+.department {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 10px 4px;
+  color: white;
+  text-align: center;
+  border: 2px solid #172536;
+  overflow: hidden;
+}
+
+.department h3 {
+  margin: 0;
+  padding: 5px 6px;
+  max-width: 100%;
+  background: rgba(20, 30, 43, .9);
+  border: 1px solid #c49a4a;
+  color: #f1d18a;
+  font-size: clamp(9px, 1vw, 14px);
+  letter-spacing: .3px;
+}
+
+.department p {
+  margin: 0;
+  font-size: 11px;
+  color: #f1f1ed;
+}
+
+.room-detail {
+  font-size: 25px;
+  opacity: .8;
+}
+
+.payroll { grid-column: 2 / 5; grid-row: 1 / 4; background: #245b49; }
+.payables { grid-column: 5 / 8; grid-row: 1 / 4; background: #65442e; }
+.receivables { grid-column: 8 / 11; grid-row: 1 / 4; background: #24616a; }
+.purchasing { grid-column: 11 / 14; grid-row: 1 / 4; background: #795a35; }
+
+.warehouse { grid-column: 2 / 5; grid-row: 5 / 8; background: #66604b; }
+.boardroom { grid-column: 5 / 11; grid-row: 5 / 8; background: #59432f; }
+.sales { grid-column: 11 / 14; grid-row: 5 / 8; background: #773c3c; }
+
+.treasury { grid-column: 2 / 5; grid-row: 9 / 12; background: #71602d; }
+.it { grid-column: 5 / 11; grid-row: 9 / 12; background: #34465e; }
+.marketing { grid-column: 11 / 14; grid-row: 9 / 12; background: #713e59; }
+
+.boardroom .restricted {
+  color: #f1d18a;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.room-enter {
+  padding: 5px 8px;
+  border: 1px solid #f1d18a;
+  background: #26384b;
+  color: white;
+  font-size: 10px;
+}
+
+.room-enter:disabled { display: none; }
+
+.hall-space {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 0;
+  background: #d1d3df;
+  border: 1px solid #a4a9ba;
+  color: #26384b;
+  font-size: 10px;
+  position: relative;
+}
+
+.hall-space.legal {
+  background: #e8d8ae;
+  border: 2px solid #a17a35;
+  box-shadow: inset 0 0 0 1px white;
+}
+
+.hall-space.current { background: #9eb9a6; border: 2px solid #294b3a; }
+
+.hall-space.audit {
+  background: #f0c75e;
+  border: 2px solid #a17a35;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.token {
+  position: absolute;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #26384b;
+}
+
+.entrance-mark {
+  color: #26384b;
+  font-weight: bold;
+  font-size: 10px;
+}
+
+.side-panel {
+  background: white;
+  border: 1px solid #c8c8c0;
+  padding: 16px;
+}
+
+.side-panel h3 {
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.side-panel p { color: #65717c; font-size: 13px; line-height: 1.5; }
+
+.side-panel button { width: 100%; margin-top: 9px; }
+
+.player-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: #f4f3ef;
+  border: 1px solid #deded7;
+  font-size: 13px;
+}
+
+.player-card.active-player { border: 2px solid #b28a42; }
+
+.player-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+
+.dice-result {
+  font-size: 34px;
+  font-weight: bold;
+  text-align: center;
+  margin: 12px 0;
+}
+
+.board-instructions {
+  margin-top: 12px;
+  color: #65717c;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.status-message {
+  padding: 10px;
+  background: #f4f3ef;
+  border: 1px solid #deded7;
+  min-height: 45px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 850px) {
+  .game-columns { grid-template-columns: minmax(0, 1fr) 240px; }
+  .board { min-height: 450px; grid-template-rows: repeat(11, minmax(32px, 1fr)); }
+  .department p { font-size: 9px; }
+}
+
+@media (max-width: 600px) {
+  .screen { padding: 20px 12px; }
+  .content-panel { padding: 22px; }
+  .game-columns { grid-template-columns: minmax(0, 1fr) 190px; gap: 7px; }
+  #game-screen { padding: 8px; }
+  .board { min-height: 340px; gap: 2px; padding: 3px; }
+  .department { padding: 4px 1px; }
+  .department h3 { font-size: 7px; padding: 3px 1px; }
+  .department p { font-size: 7px; }
+  .room-detail { font-size: 15px; }
+  .side-panel { padding: 8px; }
+  .side-panel p { font-size: 11px; }
+}
+</style>
 </head>
-<body>
 
+<body>
 <main>
 
-  <section id="main-menu" class="screen active">
-    <div class="menu-content">
-      <div class="eyebrow">A Forensic Accounting Mystery</div>
-      <h1>Fraud: Under Investigation</h1>
-      <p class="tagline">
-        Investigate the evidence. Connect the pieces. Expose the fraud.
-      </p>
+<section id="main-menu" class="screen active">
+  <div class="menu-content">
+    <div class="eyebrow">A Forensic Accounting Mystery</div>
+    <h1>Fraud: Under Investigation</h1>
+    <p class="tagline">Investigate the evidence. Connect the pieces. Expose the fraud.</p>
+    <div class="menu-buttons">
+      <button class="primary-button" onclick="showScreen('create-game')">Create Game</button>
+      <button class="secondary-button" onclick="showScreen('join-game')">Join Game</button>
+      <button class="secondary-button" onclick="showScreen('how-to-play')">How to Play</button>
+      <button class="secondary-button" onclick="showScreen('about-game')">About the Game</button>
+    </div>
+  </div>
+</section>
 
-      <div class="menu-buttons">
-        <button class="primary-button" onclick="showScreen('create-game')">Create Game</button>
-        <button class="secondary-button" onclick="showScreen('join-game')">Join Game</button>
-        <button class="secondary-button" onclick="showScreen('how-to-play')">How to Play</button>
-        <button class="secondary-button" onclick="showScreen('about-game')">About the Game</button>
+<section id="create-game" class="screen content-screen">
+  <div class="content-panel">
+    <h2>Create a Game</h2>
+    <p>Enter the name you want other players to see.</p>
+    <label for="host-name">Your Player Name</label>
+    <input id="host-name" maxlength="20" placeholder="Enter your name">
+    <button class="primary-button" onclick="createGame()">Create Lobby</button>
+    <button class="back-button" onclick="showScreen('main-menu')">Back to Main Menu</button>
+  </div>
+</section>
+
+<section id="lobby" class="screen content-screen">
+  <div class="content-panel">
+    <h2>Game Lobby</h2>
+    <p>Invite other players to join your investigation.</p>
+    <div class="invite-code">Invitation Code<strong id="code-display">------</strong></div>
+    <strong id="player-count">Players (1/8)</strong>
+    <ul class="player-list" id="player-list"></ul>
+    <button class="secondary-button" id="add-player-button" onclick="addPlayer()">+ Add Sample Player</button>
+    <p class="lobby-message" id="lobby-message">Waiting for at least one more player.</p>
+    <button class="primary-button" id="start-button" onclick="startGame()" disabled>Start Game</button>
+    <button class="back-button" onclick="leaveLobby()">Leave Lobby</button>
+  </div>
+</section>
+
+<section id="join-game" class="screen content-screen">
+  <div class="content-panel">
+    <h2>Join a Game</h2>
+    <p>Enter your name and the invitation code provided by the host.</p>
+    <label for="join-name">Your Player Name</label>
+    <input id="join-name" placeholder="Enter your name">
+    <label for="invite-code">Invitation Code</label>
+    <input id="invite-code" placeholder="Enter invitation code">
+    <button class="primary-button" onclick="joinGame()">Join Game</button>
+    <button class="back-button" onclick="showScreen('main-menu')">Back to Main Menu</button>
+  </div>
+</section>
+
+<section id="how-to-play" class="screen content-screen">
+  <div class="content-panel">
+    <h2>How to Play</h2>
+    <p>The objective is to identify the suspect, motive, control failure, and ledger involved in the fraud.</p>
+    <p>Move through the departments, make suggestions, examine revealed cards, and use your investigation notebook to eliminate possibilities.</p>
+    <p>When you are ready, enter the Boardroom to make your final accusation.</p>
+    <button class="back-button" onclick="showScreen('main-menu')">Back to Main Menu</button>
+  </div>
+</section>
+
+<section id="about-game" class="screen content-screen">
+  <div class="content-panel">
+    <h2>About the Game</h2>
+    <p>A forensic accounting mystery designed to make accounting and fraud examination concepts approachable through investigation and deduction.</p>
+    <button class="back-button" onclick="showScreen('main-menu')">Back to Main Menu</button>
+  </div>
+</section>
+
+<section id="game-screen" class="screen">
+  <div class="game-shell">
+    <div class="game-header">
+      <h2>Fraud: Under Investigation</h2>
+      <div class="turn-message" id="turn-message">Your turn.</div>
+    </div>
+
+    <div class="game-columns">
+      <div>
+        <div class="board-frame">
+          <div class="board" id="board">
+
+            <div class="department payroll">
+              <h3>PAYROLL</h3><div class="room-detail">▤　▣</div>
+              <p>Employee records &amp; compensation</p>
+              <button class="room-enter" id="enter-payroll" onclick="enterRoom('payroll')">ENTER</button>
+            </div>
+
+            <div class="department payables">
+              <h3>PAYABLES</h3><div class="room-detail">▤　▣</div>
+              <p>Invoices &amp; outgoing payments</p>
+              <button class="room-enter" id="enter-payables" onclick="enterRoom('payables')">ENTER</button>
+            </div>
+
+            <div class="department receivables">
+              <h3>RECEIVABLES</h3><div class="room-detail">▣　▤</div>
+              <p>Customer balances &amp; collections</p>
+              <button class="room-enter" id="enter-receivables" onclick="enterRoom('receivables')">ENTER</button>
+            </div>
+
+            <div class="department purchasing">
+              <h3>PURCHASING</h3><div class="room-detail">▥　▤</div>
+              <p>Vendors &amp; procurement</p>
+              <button class="room-enter" id="enter-purchasing" onclick="enterRoom('purchasing')">ENTER</button>
+            </div>
+
+            <div class="department warehouse">
+              <h3>WAREHOUSE</h3><div class="room-detail">▣　▧　▣</div>
+              <p>Inventory &amp; receiving</p>
+              <button class="room-enter" id="enter-warehouse" onclick="enterRoom('warehouse')">ENTER</button>
+            </div>
+
+            <div class="department boardroom">
+              <h3>BOARDROOM</h3><div class="room-detail">▰　▰　▰</div>
+              <p>Executive oversight &amp; financial reporting</p>
+              <span class="restricted">FINAL ACCUSATION ONLY</span>
+            </div>
+
+            <div class="department sales">
+              <h3>SALES</h3><div class="room-detail">▥　▤</div>
+              <p>Sales orders &amp; revenue</p>
+              <button class="room-enter" id="enter-sales" onclick="enterRoom('sales')">ENTER</button>
+            </div>
+
+            <div class="department treasury">
+              <h3>TREASURY</h3><div class="room-detail">▣　▤</div>
+              <p>Bank accounts &amp; cash</p>
+              <button class="room-enter" id="enter-treasury" onclick="enterRoom('treasury')">ENTER</button>
+            </div>
+
+            <div class="department it">
+              <h3>IT</h3><div class="room-detail">▥　▥　▥</div>
+              <p>Systems &amp; access controls</p>
+              <button class="room-enter" id="enter-it" onclick="enterRoom('it')">ENTER</button>
+            </div>
+
+            <div class="department marketing">
+              <h3>MARKETING</h3><div class="room-detail">▤　▣</div>
+              <p>Campaigns &amp; sponsorships</p>
+              <button class="room-enter" id="enter-marketing" onclick="enterRoom('marketing')">ENTER</button>
+            </div>
+
+          </div>
+        </div>
+        <div class="board-instructions" id="board-instructions">
+          Roll the die to move through connected hallway spaces. Enter a department from its marked entrance.
+        </div>
       </div>
+
+      <aside class="side-panel">
+        <h3>Investigation</h3>
+        <div id="room-status" class="status-message">You are in the hallway.</div>
+        <div class="dice-result" id="dice-result">—</div>
+        <button class="primary-button" id="roll-button" onclick="rollDice()">Roll the Die</button>
+        <button class="secondary-button" id="end-turn-button" onclick="endTurn()" disabled>End Turn</button>
+        <h3 style="margin-top:22px;">Players</h3>
+        <div id="game-players"></div>
+        <p>Player movement and other players are simulated in this prototype.</p>
+        <button class="back-button" onclick="returnToMenu()">Return to Main Menu</button>
+      </aside>
     </div>
-  </section>
-
-  <section id="create-game" class="screen content-screen">
-    <div class="content-panel">
-      <h2>Create a Game</h2>
-      <p>Enter the name you want other players to see.</p>
-
-      <label for="host-name">Your Player Name</label>
-      <input id="host-name" type="text" maxlength="20" placeholder="Enter your name">
-
-      <button class="primary-button" onclick="createGame()">Create Lobby</button>
-      <button class="back-button" onclick="showScreen('main-menu')">Back to Main Menu</button>
-    </div>
-  </section>
-
-  <section id="lobby" class="screen content-screen">
-    <div class="content-panel">
-      <h2>Game Lobby</h2>
-      <p>Invite other players to join your investigation.</p>
-
-      <div class="invite-code">
-        Invitation Code
-        <strong id="code-display">------</strong>
-      </div>
-
-      <div class="player-count" id="player-count">Players (1/8)</div>
-      <ul class="player-list" id="player-list"></ul>
-
-      <button class="secondary-button" id="add-player-button" onclick="addPlayer()">
-        + Add Sample Player
-      </button>
-
-      <p class="lobby-message" id="lobby-message">
-        Waiting for at least one more player.
-      </p>
-
-      <button class="primary-button" id="start-button" onclick="startGame()" disabled>
-        Start Game
-      </button>
-
-      <button class="back-button" onclick="leaveLobby()">Leave Lobby</button>
-    </div>
-  </section>
-
-  <section id="join-game" class="screen content-screen">
-    <div class="content-panel">
-      <h2>Join a Game</h2>
-      <p>Enter your name and the invitation code provided by the host.</p>
-
-      <label for="join-name">Your Player Name</label>
-      <input id="join-name" type="text" placeholder="Enter your name">
-
-      <label for="invite-code">Invitation Code</label>
-      <input id="invite-code" type="text" placeholder="Enter invitation code">
-
-      <button class="primary-button" onclick="joinGame()">Join Game</button>
-      <button class="back-button" onclick="showScreen('main-menu')">Back to Main Menu</button>
-    </div>
-  </section>
-
-  <section id="how-to-play" class="screen content-screen">
-    <div class="content-panel">
-      <h2>How to Play</h2>
-      <p>Learn the rules of the investigation before starting a game.</p>
-      <div class="placeholder">Game instructions will be added here.</div>
-      <button class="back-button" onclick="showScreen('main-menu')">Back to Main Menu</button>
-    </div>
-  </section>
-
-  <section id="about-game" class="screen content-screen">
-    <div class="content-panel">
-      <h2>About the Game</h2>
-      <p>
-        A forensic accounting mystery where players investigate a suspicious
-        situation, examine evidence, and work to uncover the truth behind
-        the missing money.
-      </p>
-      <button class="back-button" onclick="showScreen('main-menu')">Back to Main Menu</button>
-    </div>
-  </section>
-
-  <section id="game-screen" class="screen content-screen">
-    <div class="content-panel">
-      <h2>Investigation Starting</h2>
-      <p id="game-player-summary"></p>
-      <div class="placeholder">
-        The investigation board and gameplay will be built next.
-      </div>
-      <button class="back-button" onclick="showScreen('main-menu')">Return to Main Menu</button>
-    </div>
-  </section>
+  </div>
+</section>
 
 </main>
 
 <script>
-  let players = [];
-  let invitationCode = '';
+let players = [];
+let invitationCode = '';
+let activePlayer = 0;
+let diceValue = 0;
+let hasRolled = false;
+let movementLeft = 0;
 
-  function showScreen(screenId) {
-    document.querySelectorAll('.screen').forEach(screen => {
-      screen.classList.remove('active');
-    });
-    document.getElementById(screenId).classList.add('active');
+const colors = ['#2876b9','#bd5a45','#39845c','#9166aa','#c28b32','#397c86','#a45d87','#69798a'];
+
+const rooms = {
+  payroll: {name:'Payroll', entry:'3,4', x:3,y:4},
+  payables: {name:'Payables', entry:'6,4', x:6,y:4},
+  receivables: {name:'Receivables', entry:'9,4', x:9,y:4},
+  purchasing: {name:'Purchasing', entry:'12,4', x:12,y:4},
+  warehouse: {name:'Warehouse', entry:'2,4', x:2,y:4},
+  sales: {name:'Sales', entry:'13,4', x:13,y:4},
+  treasury: {name:'Treasury', entry:'3,8', x:3,y:8},
+  it: {name:'IT', entry:'7,8', x:7,y:8},
+  marketing: {name:'Marketing', entry:'12,8', x:12,y:8}
+};
+
+const auditSpaces = new Set(['2,4','8,4','13,6','8,8']);
+let hallwayNodes = [];
+let currentRoom = null;
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function createGame() {
+  const name = document.getElementById('host-name').value.trim();
+  if (!name) { alert('Please enter your player name.'); return; }
+
+  players = [{name, host:true, color:colors[0], x:1, y:4, room:null}];
+  invitationCode = Math.random().toString(36).substring(2,8).toUpperCase();
+  document.getElementById('code-display').textContent = invitationCode;
+  updateLobby();
+  showScreen('lobby');
+}
+
+function addPlayer() {
+  if (players.length >= 8) return;
+  let name = 'Player ' + (players.length + 1);
+  while (players.some(p => p.name.trim().toLowerCase() === name.toLowerCase())) {
+    name = 'Guest ' + (players.length + 1);
+  }
+  players.push({name,host:false,color:colors[players.length],x:1,y:4,room:null});
+  updateLobby();
+}
+
+function updateLobby() {
+  const list = document.getElementById('player-list');
+  list.innerHTML = '';
+  players.forEach(p => {
+    const li = document.createElement('li');
+    const name = document.createElement('span');
+    name.textContent = p.name;
+    li.appendChild(name);
+    if (p.host) {
+      const host = document.createElement('span');
+      host.className = 'host-label';
+      host.textContent = 'HOST';
+      li.appendChild(host);
+    }
+    list.appendChild(li);
+  });
+  document.getElementById('player-count').textContent = `Players (${players.length}/8)`;
+  document.getElementById('add-player-button').disabled = players.length >= 8;
+  document.getElementById('start-button').disabled = players.length < 2;
+  document.getElementById('lobby-message').textContent =
+    players.length < 2 ? 'Waiting for at least one more player.' : 'Ready! The host can start the game.';
+}
+
+function leaveLobby() {
+  if (confirm('Are you sure you want to leave this lobby?')) {
+    players = [];
+    showScreen('main-menu');
+  }
+}
+
+function joinGame() {
+  const name = document.getElementById('join-name').value.trim();
+  const code = document.getElementById('invite-code').value.trim();
+  if (!name || !code) {
+    alert('Please enter your name and invitation code.');
+    return;
+  }
+  alert('Joining from another device is not available in this demonstration prototype yet.');
+}
+
+function startGame() {
+  if (players.length < 2) return;
+  activePlayer = 0;
+  players.forEach((p,i) => { p.x = 1; p.y = 4; p.room = null; });
+  currentRoom = null;
+  diceValue = 0;
+  hasRolled = false;
+  movementLeft = 0;
+  buildBoard();
+  renderGame();
+  showScreen('game-screen');
+}
+
+function buildBoard() {
+  const board = document.getElementById('board');
+  hallwayNodes = [];
+
+  // Horizontal corridors and two side connections form one connected route.
+  for (let x=1; x<=14; x++) {
+    hallwayNodes.push({x,y:4});
+    hallwayNodes.push({x,y:8});
+  }
+  for (let y=4; y<=8; y++) {
+    hallwayNodes.push({x:1,y});
+    hallwayNodes.push({x:14,y});
   }
 
-  function createGame() {
-    const name = document.getElementById('host-name').value.trim();
+  hallwayNodes = hallwayNodes.filter((n,i,a) =>
+    a.findIndex(v => v.x===n.x && v.y===n.y)===i
+  );
 
-    if (!name) {
-      alert('Please enter your player name.');
-      return;
+  hallwayNodes.forEach(n => {
+    const key = `${n.x},${n.y}`;
+    const tile = document.createElement('button');
+    tile.className = 'hall-space';
+    tile.id = `space-${n.x}-${n.y}`;
+    tile.dataset.x = n.x;
+    tile.dataset.y = n.y;
+    tile.title = 'Hallway movement space';
+    tile.onclick = () => moveTo(n.x,n.y);
+
+    if (auditSpaces.has(key)) {
+      tile.classList.add('audit');
+      tile.textContent = '?';
+      tile.title = 'Audit Twist space';
+    } else if (Object.values(rooms).some(r => r.entry===key)) {
+      tile.classList.add('entrance');
+      tile.innerHTML = '<span class="entrance-mark">↕</span>';
+      tile.title = 'Department entrance';
+    } else {
+      tile.textContent = '·';
     }
 
-    players = [{ name: name, host: true }];
-    invitationCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+    tile.style.gridColumn = n.x;
+    tile.style.gridRow = n.y;
+    board.appendChild(tile);
+  });
 
-    document.getElementById('code-display').textContent = invitationCode;
+  renderTokens();
+}
 
-    updateLobby();
-    showScreen('lobby');
-  }
+function neighbors(node) {
+  return hallwayNodes.filter(n =>
+    Math.abs(n.x-node.x)+Math.abs(n.y-node.y)===1
+  );
+}
 
-  function addPlayer() {
-    if (players.length >= 8) return;
+function distancesFrom(start) {
+  const distances = new Map();
+  const queue = [{x:start.x,y:start.y,d:0}];
+  distances.set(`${start.x},${start.y}`,0);
 
-    const number = players.length;
-    let sampleName = 'Player ' + (number + 1);
-
-    while (players.some(player =>
-      player.name.trim().toLowerCase() === sampleName.toLowerCase()
-    )) {
-      sampleName = 'Guest ' + (number + 1);
-    }
-
-    players.push({ name: sampleName, host: false });
-    updateLobby();
-  }
-
-  function updateLobby() {
-    const list = document.getElementById('player-list');
-    list.innerHTML = '';
-
-    players.forEach(player => {
-      const item = document.createElement('li');
-      const name = document.createElement('span');
-      name.textContent = player.name;
-
-      item.appendChild(name);
-
-      if (player.host) {
-        const label = document.createElement('span');
-        label.className = 'host-label';
-        label.textContent = 'Host';
-        item.appendChild(label);
+  while (queue.length) {
+    const current = queue.shift();
+    neighbors(current).forEach(next => {
+      const key = `${next.x},${next.y}`;
+      if (!distances.has(key)) {
+        distances.set(key,current.d+1);
+        queue.push({x:next.x,y:next.y,d:current.d+1});
       }
-
-      list.appendChild(item);
     });
+  }
+  return distances;
+}
 
-    document.getElementById('player-count').textContent =
-      `Players (${players.length}/8)`;
+function rollDice() {
+  if (hasRolled) return;
+  const player = players[activePlayer];
+  diceValue = Math.floor(Math.random()*6)+1;
+  movementLeft = diceValue;
+  hasRolled = true;
 
-    document.getElementById('add-player-button').disabled =
-      players.length >= 8;
-
-    document.getElementById('start-button').disabled =
-      players.length < 2;
-
-    document.getElementById('lobby-message').textContent =
-      players.length < 2
-        ? 'Waiting for at least one more player.'
-        : 'Ready! The host can start the game.';
+  if (player.room) {
+    player.room = null;
+    const entrance = rooms[currentRoom];
+    player.x = entrance.x;
+    player.y = entrance.y;
+    currentRoom = null;
   }
 
-  function startGame() {
-    if (players.length < 2) return;
+  document.getElementById('dice-result').textContent = diceValue;
+  document.getElementById('room-status').textContent =
+    `You rolled ${diceValue}. Choose a highlighted hallway space.`;
+  document.getElementById('roll-button').disabled = true;
+  document.getElementById('end-turn-button').disabled = false;
+  showLegalMoves();
+  renderTokens();
+}
 
-    document.getElementById('game-player-summary').textContent =
-      players.length + ' players are ready for the investigation.';
+function showLegalMoves() {
+  document.querySelectorAll('.hall-space').forEach(tile => {
+    tile.classList.remove('legal','current');
+  });
 
-    showScreen('game-screen');
-  }
+  const player = players[activePlayer];
+  const distances = distancesFrom({x:player.x,y:player.y});
 
-  function leaveLobby() {
-    if (confirm('Are you sure you want to leave this lobby?')) {
-      players = [];
-      invitationCode = '';
-      showScreen('main-menu');
+  distances.forEach((distance,key) => {
+    if (distance > 0 && distance <= movementLeft) {
+      const [x,y] = key.split(',').map(Number);
+      const tile = document.getElementById(`space-${x}-${y}`);
+      if (tile) tile.classList.add('legal');
     }
+  });
+
+  const current = document.getElementById(`space-${player.x}-${player.y}`);
+  if (current) current.classList.add('current');
+}
+
+function moveTo(x,y) {
+  if (!hasRolled || movementLeft <= 0) return;
+  const player = players[activePlayer];
+  const distances = distancesFrom({x:player.x,y:player.y});
+  const distance = distances.get(`${x},${y}`);
+
+  if (distance === undefined || distance < 1 || distance > movementLeft) return;
+
+  player.x = x;
+  player.y = y;
+  movementLeft -= distance;
+
+  const key = `${x},${y}`;
+  if (auditSpaces.has(key)) {
+    alert('Audit Twist space! The Audit Twist card effect will be added in a later stage.');
+    movementLeft = 0;
   }
 
-  function joinGame() {
-    const name = document.getElementById('join-name').value.trim();
-    const code = document.getElementById('invite-code').value.trim();
-
-    if (!name || !code) {
-      alert('Please enter your name and invitation code.');
-      return;
-    }
-
-    alert('Joining another device is not available in this demonstration prototype yet.');
+  if (movementLeft === 0) {
+    document.getElementById('room-status').textContent = 'Movement complete. You may end your turn.';
+  } else {
+    document.getElementById('room-status').textContent =
+      `${movementLeft} movement point(s) remaining. Choose another highlighted space or end your turn.`;
   }
+
+  showLegalMoves();
+  renderTokens();
+}
+
+function enterRoom(roomId) {
+  if (!hasRolled) return;
+  const player = players[activePlayer];
+  const room = rooms[roomId];
+
+  if (player.x !== room.x || player.y !== room.y || movementLeft < 1) {
+    return;
+  }
+
+  player.room = roomId;
+  currentRoom = roomId;
+  movementLeft = 0;
+  document.getElementById('room-status').textContent =
+    `You entered ${room.name}. The suggestion feature will be added in a later stage.`;
+  document.getElementById('board-instructions').textContent =
+    `You are in ${room.name}. On your next turn, you may stay and investigate or roll to leave.`;
+  document.getElementById('end-turn-button').disabled = false;
+  renderTokens();
+  showLegalMoves();
+}
+
+function renderTokens() {
+  document.querySelectorAll('.token').forEach(t => t.remove());
+
+  players.forEach((p,i) => {
+    if (p.room) return;
+    const tile = document.getElementById(`space-${p.x}-${p.y}`);
+    if (!tile) return;
+    const token = document.createElement('span');
+    token.className = 'token';
+    token.style.background = p.color;
+    token.style.left = `${3 + (i%3)*5}px`;
+    token.style.top = `${3 + Math.floor(i/3)*5}px`;
+    token.title = p.name;
+    tile.appendChild(token);
+  });
+
+  Object.keys(rooms).forEach(id => {
+    const button = document.getElementById(`enter-${id}`);
+    if (!button) return;
+    const p = players[activePlayer];
+    const r = rooms[id];
+    button.disabled = !hasRolled || p.x!==r.x || p.y!==r.y || movementLeft<1;
+    button.style.display = button.disabled ? 'none' : 'block';
+  });
+}
+
+function renderGame() {
+  const player = players[activePlayer];
+  document.getElementById('turn-message').textContent =
+    `${player.name}'s turn${activePlayer===0?' — Your Turn':''}`;
+  document.getElementById('game-players').innerHTML = players.map((p,i) =>
+    `<div class="player-card ${i===activePlayer?'active-player':''}">
+      <span class="player-dot" style="background:${p.color}"></span>
+      ${escapeHTML(p.name)} ${p.host?'(Host)':''}
+      ${i===activePlayer?' — Active':''}
+    </div>`
+  ).join('');
+  renderTokens();
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, ch => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[ch]);
+}
+
+function endTurn() {
+  if (!hasRolled) return;
+  activePlayer = (activePlayer+1)%players.length;
+  hasRolled = false;
+  diceValue = 0;
+  movementLeft = 0;
+  document.getElementById('dice-result').textContent = '—';
+  document.getElementById('roll-button').disabled = false;
+  document.getElementById('end-turn-button').disabled = true;
+  document.getElementById('room-status').textContent =
+    players[activePlayer].room
+      ? `You are in ${rooms[players[activePlayer].room].name}. Roll to leave or stay and investigate.`
+      : 'You are in the hallway. Roll to move.';
+  document.getElementById('board-instructions').textContent =
+    'Roll the die to move through connected hallway spaces. Enter a department from its marked entrance.';
+  renderGame();
+  showLegalMoves();
+}
+
+function returnToMenu() {
+  if (confirm('Return to the main menu? Your current demonstration game will end.')) {
+    showScreen('main-menu');
+  }
+}
 </script>
-
 </body>
 </html>
