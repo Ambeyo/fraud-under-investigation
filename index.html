@@ -8,39 +8,42 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f4f3ef;color:#253448;font-family:Arial,sans-serif}
-button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
-.screen{display:none;min-height:100vh;padding:30px 20px}.screen.active{display:flex}
-#main-menu{align-items:center;justify-content:center;text-align:center}
-.menu-content{width:min(620px,100%)}
-.eyebrow{color:#a17a35;font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase}
-h1{margin:18px 0 10px;font-size:clamp(36px,7vw,64px);line-height:1.05}
-.tagline{color:#65717c;margin-bottom:36px;line-height:1.6}
-.menu-buttons{display:grid;gap:12px;width:min(330px,100%);margin:auto}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.screen{display:none;min-height:100vh;padding:24px 16px}
+.screen.active{display:flex}
 .primary-button,.secondary-button{padding:12px 16px;border:1px solid #26384b;border-radius:2px;font-weight:bold}
-.primary-button{background:#26384b;color:white}.secondary-button{background:transparent;color:#26384b}
-button:hover:not(:disabled){opacity:.85}
-.content-screen{flex-direction:column;align-items:center}
-.content-panel{width:min(600px,100%);margin:auto;padding:30px;background:white;border:1px solid #d8d8d3}
-.content-panel h2{margin-top:0}.content-panel p{color:#65717c;line-height:1.6}
-.content-panel input{width:100%;padding:12px;margin:8px 0 16px;border:1px solid #c9ced2}
+.primary-button{background:#26384b;color:white}
+.secondary-button{background:white;color:#26384b}
+.content-screen{flex-direction:column;align-items:center;justify-content:center}
+.content-panel{width:min(600px,100%);padding:28px;background:white;border:1px solid #d8d8d3}
+.content-panel input{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #c9ced2}
 .content-panel button{width:100%;margin-top:10px}
-.back-button{border:none;background:transparent;color:#526273;padding:10px}
-.invite-code{margin:20px 0;padding:18px;background:#f4f3ef;border:1px solid #d8d8d3;text-align:center}
-.invite-code strong{display:block;margin-top:8px;font-size:30px;letter-spacing:5px}
-.player-list{padding:0;list-style:none}.player-list li{display:flex;justify-content:space-between;padding:13px;margin-bottom:8px;background:#f4f3ef;border:1px solid #e0e0da}
-.host-label{color:#a17a35;font-size:12px;font-weight:bold}.lobby-message{min-height:20px;font-size:14px}
-#game-screen{display:none;padding:18px}#game-screen.active{display:block}
+.menu-content{width:min(620px,100%);margin:auto;text-align:center}
+.eyebrow{color:#a17a35;font-size:12px;font-weight:bold;letter-spacing:3px}
+h1{font-size:clamp(36px,7vw,64px);line-height:1.05}
+.tagline{color:#65717c;line-height:1.6;margin-bottom:32px}
+.menu-buttons{display:grid;gap:12px;width:min(330px,100%);margin:auto}
+.back-button{border:0;background:transparent;padding:10px;color:#526273}
+.invite-code{padding:18px;background:#f4f3ef;text-align:center;margin:18px 0}
+.invite-code strong{display:block;font-size:28px;letter-spacing:5px;margin-top:8px}
+.player-list{padding:0;list-style:none}
+.player-list li{padding:12px;margin:7px 0;background:#f4f3ef;display:flex;justify-content:space-between}
+.host-label{color:#a17a35;font-size:12px;font-weight:bold}
 .game-shell{width:min(1500px,100%);margin:auto}
-.game-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px}
-.game-header h2{margin:0;font-size:22px}
-.turn-message{padding:12px 16px;background:#e7eee8;border:1px solid #aabdaf;color:#294b3a;font-weight:bold}
-.game-columns{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
-.board-frame{padding:8px;background:white;border:1px solid #c8c8c0}
-.board{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));grid-template-rows:repeat(11,minmax(42px,1fr));gap:3px;min-height:570px;background:#26384b;padding:5px}
-.department{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;padding:10px 4px;color:white;text-align:center;border:2px solid #172536;overflow:hidden}
-.department h3{margin:0;padding:5px 6px;max-width:100%;background:rgba(20,30,43,.9);border:1px solid #c49a4a;color:#f1d18a;font-size:clamp(9px,1vw,14px);letter-spacing:.3px}
-.department p{margin:0;font-size:11px;color:#f1f1ed}
-.room-detail{font-size:25px;opacity:.8}
+#game-screen{padding:16px}
+#game-screen.active{display:block}
+.game-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.game-header h2{margin:0}
+.turn-message{padding:11px 14px;background:#e7eee8;border:1px solid #aabdaf;font-weight:bold}
+.game-columns{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:12px;align-items:start}
+.board-frame{padding:7px;background:white;border:1px solid #c8c8c0}
+.board{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));grid-template-rows:repeat(11,minmax(38px,1fr));gap:3px;min-height:550px;background:#26384b;padding:5px}
+.department{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;padding:8px 3px;color:white;text-align:center;border:2px solid #172536;overflow:hidden}
+.department h3{margin:0;padding:4px;background:#172536;border:1px solid #c49a4a;color:#f1d18a;font-size:clamp(8px,1vw,13px)}
+.department p{font-size:10px;margin:0}
+.room-detail{font-size:22px}
 .payroll{grid-column:2/5;grid-row:1/4;background:#245b49}
 .payables{grid-column:5/8;grid-row:1/4;background:#65442e}
 .receivables{grid-column:8/11;grid-row:1/4;background:#24616a}
@@ -51,590 +54,493 @@ button:hover:not(:disabled){opacity:.85}
 .treasury{grid-column:2/5;grid-row:9/12;background:#71602d}
 .it{grid-column:5/11;grid-row:9/12;background:#34465e}
 .marketing{grid-column:11/14;grid-row:9/12;background:#713e59}
-.boardroom .restricted{color:#f1d18a;font-size:12px;font-weight:bold}
-.room-enter{padding:5px 8px;border:1px solid #f1d18a;background:#26384b;color:white;font-size:10px}
+.restricted{color:#f1d18a;font-weight:bold;font-size:11px}
+.room-enter{padding:4px 7px;background:#26384b;color:white;border:1px solid #f1d18a;font-size:10px}
 .room-enter:disabled{display:none}
-.hall-space{display:flex;align-items:center;justify-content:center;min-width:0;padding:0;background:#d1d3df;border:1px solid #a4a9ba;color:#26384b;font-size:10px;position:relative}
-.hall-space.legal{background:#e8d8ae;border:2px solid #a17a35;box-shadow:inset 0 0 0 1px white}
+.hall-space{position:relative;display:flex;align-items:center;justify-content:center;background:#d1d3df;border:1px solid #a4a9ba;color:#26384b;padding:0;min-width:0}
+.hall-space.legal{background:#e8d8ae;border:2px solid #a17a35}
 .hall-space.current{background:#9eb9a6;border:2px solid #294b3a}
-.hall-space.audit{background:#f0c75e;border:2px solid #a17a35;font-size:16px;font-weight:bold}
-.token{position:absolute;z-index:2;width:18px;height:18px;border:2px solid white;border-radius:50%;box-shadow:0 1px 4px #26384b}
-.entrance-mark{color:#26384b;font-weight:bold;font-size:10px}
-.side-panel{background:white;border:1px solid #c8c8c0;padding:16px}
-.side-panel h3{margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #ddd}
-.side-panel p{color:#65717c;font-size:13px;line-height:1.5}
-.side-panel button{width:100%;margin-top:9px}
-.player-card{padding:10px;margin-bottom:8px;background:#f4f3ef;border:1px solid #deded7;font-size:13px}
+.hall-space.audit{background:#f0c75e;border:2px solid #a17a35;font-weight:bold;font-size:16px}
+.token{position:absolute;z-index:2;width:17px;height:17px;border:2px solid white;border-radius:50%;box-shadow:0 1px 4px #26384b}
+.side-panel{background:white;border:1px solid #c8c8c0;padding:13px;min-width:0}
+.side-panel h3{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid #ddd}
+.side-panel p{color:#65717c;font-size:12px;line-height:1.45}
+.side-panel button{margin-top:7px}
+.dice-result{text-align:center;font-size:32px;font-weight:bold;margin:10px}
+.status-message{padding:10px;background:#f4f3ef;border:1px solid #deded7;min-height:42px;font-size:12px;line-height:1.45}
+.player-card{padding:8px;margin:6px 0;background:#f4f3ef;border:1px solid #deded7;font-size:12px}
 .player-card.active-player{border:2px solid #b28a42}
-.player-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}
-.dice-result{font-size:34px;font-weight:bold;text-align:center;margin:12px 0}
-.board-instructions{margin-top:12px;color:#65717c;font-size:12px;line-height:1.5}
-.status-message{padding:10px;background:#f4f3ef;border:1px solid #deded7;min-height:45px;font-size:13px;line-height:1.5}
-.prototype-note{font-size:11px!important;color:#8a6b35!important;border-top:1px solid #ddd;padding-top:9px;margin-top:12px}
-.modal-overlay{display:none;position:fixed;inset:0;z-index:20;background:rgba(20,29,40,.68);padding:18px;align-items:center;justify-content:center}
-.modal-overlay.open{display:flex}
-.modal-panel{width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border:1px solid #b8b8b0;padding:24px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
-.modal-panel h2{margin:0 0 8px;color:#26384b}
-.modal-intro{color:#65717c;font-size:14px;line-height:1.5;margin-bottom:18px}
-.suggestion-field{margin:14px 0}
-.suggestion-field label{display:block;font-weight:bold;font-size:13px;margin-bottom:6px;color:#34465e}
-.suggestion-field select{width:100%;padding:11px;border:1px solid #c9ced2;background:#fff;color:#253448}
-.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.modal-actions button{flex:1;min-width:130px}
-.choice-list{display:grid;gap:9px;margin-top:14px}
-.choice-list button{text-align:left;padding:12px;background:#f4f3ef;border:1px solid #c8c8c0;color:#253448}
-.choice-list button:hover{background:#e8d8ae}
-.private-card{padding:18px;margin:16px 0;background:#f4f3ef;border:2px solid #a17a35}
-.private-card strong{display:block;font-size:18px;margin-bottom:7px}
-.small-muted{font-size:12px;color:#65717c;line-height:1.5}
-.evidence-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0}
-.evidence-tabs button{padding:8px 4px;font-size:12px;border:1px solid #26384b;background:#f4f3ef;color:#26384b}
-.evidence-tabs button.active{background:#26384b;color:#fff}
-.evidence-list{max-height:330px;overflow:auto}
-.evidence-item{padding:9px 7px;border-bottom:1px solid #deded7;font-size:13px;line-height:1.4}
-.evidence-item strong{display:block;color:#26384b}
-.evidence-item small{display:block;color:#65717c;margin-top:3px}
-.evidence-item .owned{color:#9a4545;font-weight:bold}
-.description-preview{padding:9px 11px;margin:6px 0 12px;background:#f4f3ef;border-left:3px solid #b28a42;color:#526273;font-size:12px;line-height:1.45;min-height:38px}
-@media(max-width:850px){.game-columns{grid-template-columns:minmax(0,1fr) 240px}.board{min-height:450px;grid-template-rows:repeat(11,minmax(32px,1fr))}.department p{font-size:9px}}
-@media(max-width:600px){.screen{padding:20px 12px}.content-panel{padding:22px}.game-columns{grid-template-columns:minmax(0,1fr) 190px;gap:7px}#game-screen{padding:8px}.board{min-height:340px;gap:2px;padding:3px}.department{padding:4px 1px}.department h3{font-size:7px;padding:3px 1px}.department p{font-size:7px}.room-detail{font-size:15px}.side-panel{padding:8px}.side-panel p{font-size:11px}.modal-panel{padding:18px}}
+.player-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.panel-tabs{display:flex;gap:5px;margin:10px 0}
+.panel-tabs button{flex:1;padding:8px 4px;font-size:12px}
+.panel-tabs button.selected{background:#26384b;color:white}
+.tab-content{max-height:300px;overflow:auto}
+.card-row,.notebook-row{padding:8px;margin:5px 0;border:1px solid #deded7;background:#f8f7f4;font-size:12px}
+.card-row small,.notebook-row small{display:block;color:#65717c;margin-top:4px;line-height:1.4}
+.notebook-row select{float:right;max-width:120px;font-size:11px}
+.eliminated{text-decoration:line-through;opacity:.55}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#172536aa;z-index:20;align-items:center;justify-content:center;padding:15px}
+.modal-backdrop.open{display:flex}
+.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:white;padding:22px;border:1px solid #c8c8c0;box-shadow:0 10px 40px #0003}
+.modal h2{margin-top:0}
+.modal label{display:block;font-weight:bold;font-size:13px;margin:13px 0 5px}
+.modal select{width:100%;padding:10px;border:1px solid #c9ced2;background:white}
+.modal-actions{display:flex;gap:8px;margin-top:18px}
+.modal-actions button{flex:1}
+.response-option{display:block;width:100%;text-align:left;padding:12px;margin:7px 0;background:#f4f3ef;border:1px solid #ccc}
+@media(max-width:850px){.game-columns{grid-template-columns:minmax(0,1fr) 260px}.board{min-height:430px;grid-template-rows:repeat(11,minmax(30px,1fr))}}
+@media(max-width:600px){.game-columns{grid-template-columns:minmax(0,1fr) 190px;gap:6px}.board{min-height:340px;gap:2px}.department{padding:3px 1px}.department h3{font-size:7px}.department p{font-size:7px}.room-detail{font-size:14px}.side-panel{padding:7px}.side-panel p{font-size:10px}}
 </style>
 </head>
 <body>
 <main>
+
 <section id="main-menu" class="screen active">
-  <div class="menu-content">
-    <div class="eyebrow">A Forensic Accounting Mystery</div>
-    <h1>Fraud: Under Investigation</h1>
-    <p class="tagline">Investigate the evidence. Connect the pieces. Expose the fraud.</p>
-    <div class="menu-buttons">
-      <button class="primary-button" onclick="showScreen('create-game')">Create Game</button>
-      <button class="secondary-button" onclick="showScreen('join-game')">Join Game</button>
-      <button class="secondary-button" onclick="showScreen('how-to-play')">How to Play</button>
-      <button class="secondary-button" onclick="showScreen('about-game')">About the Game</button>
-    </div>
+ <div class="menu-content">
+  <div class="eyebrow">A Forensic Accounting Mystery</div>
+  <h1>Fraud: Under Investigation</h1>
+  <p class="tagline">Investigate the evidence. Connect the pieces. Expose the fraud.</p>
+  <div class="menu-buttons">
+   <button class="primary-button" onclick="showScreen('create-game')">Create Game</button>
+   <button class="secondary-button" onclick="showScreen('join-game')">Join Game</button>
+   <button class="secondary-button" onclick="showScreen('how-to-play')">How to Play</button>
+   <button class="secondary-button" onclick="showScreen('about-game')">About the Game</button>
   </div>
+ </div>
 </section>
 
 <section id="create-game" class="screen content-screen">
-  <div class="content-panel">
-    <h2>Create a Game</h2><p>Enter the name you want other players to see.</p>
-    <label for="host-name">Your Player Name</label><input id="host-name" maxlength="20" placeholder="Enter your name">
-    <button class="primary-button" onclick="createGame()">Create Lobby</button>
-    <button class="back-button" onclick="showScreen('main-menu')">Back to Main Menu</button>
-  </div>
+ <div class="content-panel">
+  <h2>Create a Game</h2><p>Enter your player name.</p>
+  <input id="host-name" maxlength="20" placeholder="Your player name">
+  <button class="primary-button" onclick="createGame()">Create Lobby</button>
+  <button class="back-button" onclick="showScreen('main-menu')">Back</button>
+ </div>
 </section>
 
 <section id="lobby" class="screen content-screen">
-  <div class="content-panel">
-    <h2>Game Lobby</h2><p>Invite other players to join your investigation.</p>
-    <div class="invite-code">Invitation Code<strong id="code-display">------</strong></div>
-    <strong id="player-count">Players (1/8)</strong><ul class="player-list" id="player-list"></ul>
-    <button class="secondary-button" id="add-player-button" onclick="addPlayer()">+ Add Sample Player</button>
-    <p class="lobby-message" id="lobby-message">Waiting for at least one more player.</p>
-    <button class="primary-button" id="start-button" onclick="startGame()" disabled>Start Game</button>
-    <button class="back-button" onclick="leaveLobby()">Leave Lobby</button>
-  </div>
+ <div class="content-panel">
+  <h2>Game Lobby</h2><p>Invite other players to your investigation.</p>
+  <div class="invite-code">Invitation Code<strong id="code-display">------</strong></div>
+  <strong id="player-count">Players (1/8)</strong>
+  <ul class="player-list" id="player-list"></ul>
+  <button class="secondary-button" id="add-player-button" onclick="addPlayer()">+ Add Sample Player</button>
+  <p id="lobby-message">Waiting for another player.</p>
+  <button class="primary-button" id="start-button" onclick="startGame()" disabled>Start Game</button>
+  <button class="back-button" onclick="leaveLobby()">Leave Lobby</button>
+ </div>
 </section>
 
 <section id="join-game" class="screen content-screen">
-  <div class="content-panel">
-    <h2>Join a Game</h2><p>Enter your name and the invitation code provided by the host.</p>
-    <label for="join-name">Your Player Name</label><input id="join-name" placeholder="Enter your name">
-    <label for="invite-code">Invitation Code</label><input id="invite-code" placeholder="Enter invitation code">
-    <button class="primary-button" onclick="joinGame()">Join Game</button>
-    <button class="back-button" onclick="showScreen('main-menu')">Back to Main Menu</button>
-  </div>
+ <div class="content-panel">
+  <h2>Join a Game</h2>
+  <p>Online joining is not connected in this prototype yet.</p>
+  <input id="join-name" placeholder="Your player name">
+  <input id="invite-code" placeholder="Invitation code">
+  <button class="primary-button" onclick="joinGame()">Join Game</button>
+  <button class="back-button" onclick="showScreen('main-menu')">Back</button>
+ </div>
 </section>
 
 <section id="how-to-play" class="screen content-screen">
-  <div class="content-panel">
-    <h2>How to Play</h2>
-    <p>The objective is to identify the suspect, motive, control failure, and ledger entry involved in the fraud.</p>
-    <p>Move through the departments. When you enter a department, make a suggestion using one option from each category. The Ledger option is limited to entries assigned to that department.</p>
-    <p>Other players who hold one or more matching cards may respond. The selected responder chooses one matching card to reveal privately to the suggesting player.</p>
-    <p>Use the evidence to narrow your choices. When ready, enter the Boardroom to make your final accusation.</p>
-    <button class="back-button" onclick="showScreen('main-menu')">Back to Main Menu</button>
-  </div>
+ <div class="content-panel">
+  <h2>How to Play</h2>
+  <p>Identify the suspect, motive, control failure, and ledger involved in the fraud.</p>
+  <p>Move through the departments, make suggestions, examine revealed cards, and use your notebook to eliminate possibilities.</p>
+  <p>Enter a department to make a suggestion. The ledger options available depend on the department you visit.</p>
+  <p>When ready, enter the Boardroom to make your final accusation. The final accusation feature will be added in a later development stage.</p>
+  <button class="back-button" onclick="showScreen('main-menu')">Back</button>
+ </div>
 </section>
 
 <section id="about-game" class="screen content-screen">
-  <div class="content-panel">
-    <h2>About the Game</h2>
-    <p>A forensic accounting mystery designed to make accounting and fraud examination concepts approachable through investigation and deduction.</p>
-    <button class="back-button" onclick="showScreen('main-menu')">Back to Main Menu</button>
-  </div>
+ <div class="content-panel">
+  <h2>About the Game</h2>
+  <p>A forensic accounting mystery designed to make accounting and fraud examination concepts approachable through investigation and deduction.</p>
+  <button class="back-button" onclick="showScreen('main-menu')">Back</button>
+ </div>
 </section>
 
 <section id="game-screen" class="screen">
-  <div class="game-shell">
-    <div class="game-header"><h2>Fraud: Under Investigation</h2><div class="turn-message" id="turn-message">Your turn.</div></div>
-    <div class="game-columns">
-      <div>
-        <div class="board-frame"><div class="board" id="board">
-          <div class="department payroll"><h3>PAYROLL</h3><div class="room-detail">▤　▣</div><p>Employee records &amp; compensation</p><button class="room-enter" id="enter-payroll" onclick="enterRoom('payroll')">ENTER</button></div>
-          <div class="department payables"><h3>PAYABLES</h3><div class="room-detail">▤　▣</div><p>Invoices &amp; outgoing payments</p><button class="room-enter" id="enter-payables" onclick="enterRoom('payables')">ENTER</button></div>
-          <div class="department receivables"><h3>RECEIVABLES</h3><div class="room-detail">▣　▤</div><p>Customer balances &amp; collections</p><button class="room-enter" id="enter-receivables" onclick="enterRoom('receivables')">ENTER</button></div>
-          <div class="department purchasing"><h3>PURCHASING</h3><div class="room-detail">▥　▤</div><p>Vendors &amp; procurement</p><button class="room-enter" id="enter-purchasing" onclick="enterRoom('purchasing')">ENTER</button></div>
-          <div class="department warehouse"><h3>WAREHOUSE</h3><div class="room-detail">▣　▧　▣</div><p>Inventory &amp; receiving</p><button class="room-enter" id="enter-warehouse" onclick="enterRoom('warehouse')">ENTER</button></div>
-          <div class="department boardroom"><h3>BOARDROOM</h3><div class="room-detail">▰　▰　▰</div><p>Executive oversight &amp; financial reporting</p><span class="restricted">FINAL ACCUSATION ONLY</span></div>
-          <div class="department sales"><h3>SALES</h3><div class="room-detail">▥　▤</div><p>Sales orders &amp; revenue</p><button class="room-enter" id="enter-sales" onclick="enterRoom('sales')">ENTER</button></div>
-          <div class="department treasury"><h3>TREASURY</h3><div class="room-detail">▣　▤</div><p>Bank accounts &amp; cash</p><button class="room-enter" id="enter-treasury" onclick="enterRoom('treasury')">ENTER</button></div>
-          <div class="department it"><h3>IT</h3><div class="room-detail">▥　▥　▥</div><p>Systems &amp; access controls</p><button class="room-enter" id="enter-it" onclick="enterRoom('it')">ENTER</button></div>
-          <div class="department marketing"><h3>MARKETING</h3><div class="room-detail">▤　▣</div><p>Campaigns &amp; sponsorships</p><button class="room-enter" id="enter-marketing" onclick="enterRoom('marketing')">ENTER</button></div>
-        </div></div>
-        <div class="board-instructions" id="board-instructions">Roll the die to move through connected hallway spaces. Enter a department from its marked entrance.</div>
-      </div>
-      <aside class="side-panel">
-        <h3>Investigation</h3><div id="room-status" class="status-message">You are in the hallway.</div>
-        <div class="dice-result" id="dice-result">—</div>
-        <button class="primary-button" id="roll-button" onclick="rollDice()">Roll the Die</button>
-        <button class="secondary-button" id="stay-button" onclick="stayAndSuggest()" style="display:none">Stay &amp; Make a Suggestion</button>
-        <button class="secondary-button" id="end-turn-button" onclick="endTurn()" disabled>End Turn</button>
-        <h3 style="margin-top:22px">Investigation Files</h3>
-        <div class="evidence-tabs">
-          <button id="tab-hand" class="active" onclick="showEvidenceTab('hand')">My Cards</button>
-          <button id="tab-notebook" onclick="showEvidenceTab('notebook')">Notebook</button>
-          <button id="tab-players" onclick="showEvidenceTab('players')">Players</button>
-        </div>
-        <div id="evidence-content" class="evidence-list"></div>
-        <p>Player movement and other players are simulated in this prototype.</p>
-        <p class="prototype-note">Local prototype only: card reveals are not yet protected from other people viewing this screen.</p>
-        <button class="back-button" onclick="returnToMenu()">Return to Main Menu</button>
-      </aside>
-    </div>
+ <div class="game-shell">
+  <div class="game-header">
+   <h2>Fraud: Under Investigation</h2>
+   <div class="turn-message" id="turn-message">Your turn</div>
   </div>
+  <div class="game-columns">
+   <div>
+    <div class="board-frame"><div class="board" id="board">
+     <div class="department payroll"><h3>PAYROLL</h3><div class="room-detail">▤ ▣</div><p>Employee records &amp; compensation</p><button class="room-enter" id="enter-payroll" onclick="enterRoom('payroll')">ENTER</button></div>
+     <div class="department payables"><h3>PAYABLES</h3><div class="room-detail">▤ ▣</div><p>Invoices &amp; outgoing payments</p><button class="room-enter" id="enter-payables" onclick="enterRoom('payables')">ENTER</button></div>
+     <div class="department receivables"><h3>RECEIVABLES</h3><div class="room-detail">▣ ▤</div><p>Customer balances &amp; collections</p><button class="room-enter" id="enter-receivables" onclick="enterRoom('receivables')">ENTER</button></div>
+     <div class="department purchasing"><h3>PURCHASING</h3><div class="room-detail">▥ ▤</div><p>Vendors &amp; procurement</p><button class="room-enter" id="enter-purchasing" onclick="enterRoom('purchasing')">ENTER</button></div>
+     <div class="department warehouse"><h3>WAREHOUSE</h3><div class="room-detail">▣ ▧ ▣</div><p>Inventory &amp; receiving</p><button class="room-enter" id="enter-warehouse" onclick="enterRoom('warehouse')">ENTER</button></div>
+     <div class="department boardroom"><h3>BOARDROOM</h3><div class="room-detail">▰ ▰ ▰</div><p>Executive oversight &amp; financial reporting</p><span class="restricted">FINAL ACCUSATION ONLY</span></div>
+     <div class="department sales"><h3>SALES</h3><div class="room-detail">▥ ▤</div><p>Sales orders &amp; revenue</p><button class="room-enter" id="enter-sales" onclick="enterRoom('sales')">ENTER</button></div>
+     <div class="department treasury"><h3>TREASURY</h3><div class="room-detail">▣ ▤</div><p>Bank accounts &amp; cash</p><button class="room-enter" id="enter-treasury" onclick="enterRoom('treasury')">ENTER</button></div>
+     <div class="department it"><h3>IT</h3><div class="room-detail">▥ ▥ ▥</div><p>Systems &amp; access controls</p><button class="room-enter" id="enter-it" onclick="enterRoom('it')">ENTER</button></div>
+     <div class="department marketing"><h3>MARKETING</h3><div class="room-detail">▤ ▣</div><p>Campaigns &amp; sponsorships</p><button class="room-enter" id="enter-marketing" onclick="enterRoom('marketing')">ENTER</button></div>
+    </div></div>
+    <p class="board-instructions" id="board-instructions">Roll to move through connected hallways. Enter a department from its marked entrance.</p>
+   </div>
+
+   <aside class="side-panel">
+    <h3>Investigation</h3>
+    <div id="room-status" class="status-message">You are in the hallway.</div>
+    <div class="dice-result" id="dice-result">—</div>
+    <button class="primary-button" id="roll-button" onclick="rollDice()">Roll the Die</button>
+    <button class="secondary-button" id="end-turn-button" onclick="endTurn()" disabled>End Turn</button>
+    <div class="panel-tabs">
+     <button id="notebook-tab" class="selected" onclick="showPanel('notebook')">Notebook</button>
+     <button id="cards-tab" onclick="showPanel('cards')">My Cards</button>
+    </div>
+    <div id="notebook-panel" class="tab-content">
+     <div id="notebook-content"></div>
+    </div>
+    <div id="cards-panel" class="tab-content" style="display:none">
+     <div id="my-cards-content"></div>
+    </div>
+    <h3 style="margin-top:14px">Players</h3>
+    <div id="game-players"></div>
+    <p>Other players are simulated in this local prototype.</p>
+    <button class="back-button" onclick="returnToMenu()">Return to Main Menu</button>
+   </aside>
+  </div>
+ </div>
 </section>
+
 </main>
 
-<div class="modal-overlay" id="suggestion-modal" role="dialog" aria-modal="true" aria-labelledby="suggestion-title">
-  <div class="modal-panel" id="suggestion-panel"></div>
+<div class="modal-backdrop" id="suggestion-modal">
+ <div class="modal">
+  <h2>Make a Suggestion</h2>
+  <p id="suggestion-room-label"></p>
+  <label for="suspect-select">Suspect</label><select id="suspect-select"></select>
+  <label for="motive-select">Motive</label><select id="motive-select"></select>
+  <label for="control-select">Control Failure</label><select id="control-select"></select>
+  <label for="ledger-select">Ledger Item</label><select id="ledger-select"></select>
+  <div class="modal-actions">
+   <button class="primary-button" onclick="submitSuggestion()">Submit Suggestion</button>
+   <button class="secondary-button" onclick="closeSuggestion()">Cancel</button>
+  </div>
+ </div>
+</div>
+
+<div class="modal-backdrop" id="response-modal">
+ <div class="modal">
+  <h2>Suggestion Response</h2>
+  <div id="response-content"></div>
+  <button class="primary-button" onclick="closeResponse()">Continue</button>
+ </div>
 </div>
 
 <script>
-let players=[], invitationCode='', activePlayer=0, diceValue=0, hasRolled=false, movementLeft=0, turnUsed=false;
-let hallwayNodes=[], deck=[], solution={}, currentSuggestion=null, selectedResponder=null, currentRoom=null, evidenceTab='hand';
 const colors=['#2876b9','#bd5a45','#39845c','#9166aa','#c28b32','#397c86','#a45d87','#69798a'];
 
-const suspects=['Elena Mercer','Marcus Bell','Sofia Bennett','Adrian Cross','Naomi Ellis','Victor Hayes','Priya Kapoor','Daniel Foster'];
-const suspectDetails={
- 'Elena Mercer':{department:'Payroll',description:'Maintains employee records, timesheets, and payroll processing.'},
- 'Marcus Bell':{department:'Accounts Payable',description:'Reviews vendor invoices and helps process outgoing payments.'},
- 'Sofia Bennett':{department:'Purchasing',description:'Coordinates vendor selection, purchase orders, and procurement.'},
- 'Adrian Cross':{department:'Treasury',description:'Oversees company cash, bank accounts, and electronic transfers.'},
- 'Naomi Ellis':{department:'Accounts Receivable',description:'Handles customer accounts, incoming payments, and collections.'},
- 'Victor Hayes':{department:'Warehouse',description:'Supervises inventory storage, counts, and receiving records.'},
- 'Priya Kapoor':{department:'IT',description:'Manages company systems, user access, and technology support.'},
- 'Daniel Foster':{department:'Sales',description:'Works with sales orders, customer transactions, and revenue records.'}
-};
-
-const motives=['Gambling debts','Family medical bills','Bonus targets','Keeping up appearances','Passed over for promotion','Hiding a bad quarter','Predatory loan','Secret side business'];
-const motiveDescriptions={
- 'Gambling debts':'Personal gambling losses created pressure to obtain money quickly.',
- 'Family medical bills':'Large or unexpected medical expenses created financial pressure.',
- 'Bonus targets':'The employee wanted to meet performance targets or qualify for a bonus.',
- 'Keeping up appearances':'The employee wanted money to maintain an expensive lifestyle.',
- 'Passed over for promotion':'Resentment over a missed promotion may have influenced the employee.',
- 'Hiding a bad quarter':'The employee wanted to conceal disappointing financial results.',
- 'Predatory loan':'High-interest borrowing or pressure from a lender created financial strain.',
- 'Secret side business':'The employee wanted to support or benefit a private business interest.'
-};
-
-const controls=['No segregation of duties','Shared admin passwords','No mandatory vacation','Skipped bank reconciliations','Management override','Unchecked vendor list','Weak physical security','No audit trail'];
-const controlDescriptions={
- 'No segregation of duties':'One person controls too many steps of a transaction, making errors or fraud easier to commit and conceal.',
- 'Shared admin passwords':'More than one person uses the same administrator login, making it difficult to identify who performed an action.',
- 'No mandatory vacation':'Employees can avoid taking time off, allowing irregular activity to remain hidden for long periods.',
- 'Skipped bank reconciliations':'Bank records are not regularly compared with accounting records, so unusual transactions may go unnoticed.',
- 'Management override':'A manager bypasses established controls or approves an exception without proper review.',
- 'Unchecked vendor list':'Vendor records are not independently reviewed, allowing false or inappropriate vendors to remain active.',
- 'Weak physical security':'Inventory, checks, equipment, or other assets are not adequately secured or monitored.',
- 'No audit trail':'The system does not maintain enough history to show who changed information and when.'
-};
-
-const ledgerCards=[
- {name:'Ghost employees',department:'payroll',quarter:'Q1'},
- {name:'Padded overtime',department:'payroll',quarter:'Q3'},
- {name:'Shell company invoices',department:'payables',quarter:'Q2'},
- {name:'Duplicate payments',department:'payables',quarter:'Q4'},
- {name:'Lapping customer payments',department:'receivables',quarter:'Q1'},
- {name:'Skimming bad debt write offs',department:'receivables',quarter:'Q3'},
- {name:'Supplier kickbacks',department:'purchasing',quarter:'Q2'},
- {name:'Bid rigging',department:'purchasing',quarter:'Q4'},
- {name:'Inventory theft with fake counts',department:'warehouse',quarter:'Q4'},
- {name:'Fictitious inventory',department:'warehouse',quarter:'Q1'},
- {name:'Channel stuffing',department:'sales',quarter:'Q4'},
- {name:'Fake bill and hold revenue',department:'sales',quarter:'Q2'},
- {name:'Check tampering',department:'treasury',quarter:'Q3'},
- {name:'Unauthorized wire transfers',department:'treasury',quarter:'Q1'},
- {name:'Selling customer data',department:'it',quarter:'Q3'},
- {name:'Billing for phantom software licenses',department:'it',quarter:'Q2'},
- {name:'Expense reimbursement fraud',department:'marketing',quarter:'Q1'},
- {name:'Fake sponsorship payments',department:'marketing',quarter:'Q3'}
+const suspects=[
+ {name:'Elena Mercer',dept:'Payroll',description:'Payroll employee'},
+ {name:'Marcus Bell',dept:'Accounts Payable',description:'Accounts payable employee'},
+ {name:'Sofia Bennett',dept:'Purchasing',description:'Purchasing employee'},
+ {name:'Adrian Cross',dept:'Treasury',description:'Treasury employee'},
+ {name:'Naomi Ellis',dept:'Accounts Receivable',description:'Accounts receivable employee'},
+ {name:'Victor Hayes',dept:'Warehouse',description:'Warehouse employee'},
+ {name:'Priya Kapoor',dept:'IT',description:'IT employee'},
+ {name:'Daniel Foster',dept:'Sales',description:'Sales employee'}
 ];
 
-const ledgerDescriptions={
- 'Ghost employees':'Payments are made to people listed on payroll who do not actually work for the company.',
- 'Padded overtime':'False or inflated overtime hours are submitted so an employee receives extra pay.',
- 'Shell company invoices':'The company pays invoices from a fake or secretly controlled business for goods or services not legitimately provided.',
- 'Duplicate payments':'The same invoice or obligation is paid more than once, allowing an improper payment to be made.',
- 'Lapping customer payments':'A customer payment is stolen and later receipts are used to cover the missing amount.',
- 'Skimming bad debt write offs':'Customer payments are diverted and account write-offs are manipulated to hide the missing cash.',
- 'Supplier kickbacks':'An employee receives an improper personal benefit from a supplier in exchange for business.',
- 'Bid rigging':'The purchasing process is manipulated so a favored vendor wins a contract or receives business.',
- 'Inventory theft with fake counts':'Inventory is stolen and records or physical counts are falsified to hide the shortage.',
- 'Fictitious inventory':'Inventory that does not exist is recorded in the accounting records.',
- 'Channel stuffing':'Extra products are pushed to distributors or customers near period-end to improperly inflate sales.',
- 'Fake bill and hold revenue':'Revenue is recorded before a valid sale or delivery has occurred under the required conditions.',
- 'Check tampering':'A company check is altered, forged, or misused to divert company funds.',
- 'Unauthorized wire transfers':'Electronic funds are transferred without proper authorization or for an improper purpose.',
- 'Selling customer data':'Confidential customer information is improperly sold or shared for personal or unauthorized gain.',
- 'Billing for phantom software licenses':'The company is charged for software licenses that were never provided or are not actually needed.',
- 'Expense reimbursement fraud':'False, inflated, or personal expenses are submitted for reimbursement.',
- 'Fake sponsorship payments':'Company funds are sent for sponsorships that are fictitious or provide no legitimate business benefit.'
-};
-
-function descriptionFor(category,name){
- if(category==='Suspect'){const d=suspectDetails[name];return d?`${d.department}: ${d.description}`:''}
- if(category==='Motive')return motiveDescriptions[name]||'';
- if(category==='Control Failure')return controlDescriptions[name]||'';
- if(category==='Ledger')return ledgerDescriptions[name]||'';
- return '';
-}
+// Draft labels only: replace with the exact approved card names and descriptions.
+const motives=[
+ 'Motive 1 — Draft','Motive 2 — Draft','Motive 3 — Draft','Motive 4 — Draft',
+ 'Motive 5 — Draft','Motive 6 — Draft','Motive 7 — Draft','Motive 8 — Draft'
+];
+const controls=[
+ 'Control Failure 1 — Draft','Control Failure 2 — Draft',
+ 'Control Failure 3 — Draft','Control Failure 4 — Draft',
+ 'Control Failure 5 — Draft','Control Failure 6 — Draft',
+ 'Control Failure 7 — Draft','Control Failure 8 — Draft'
+];
 
 const rooms={
- payroll:{name:'Payroll',ledgerDepartment:'payroll',entry:'3,4',x:3,y:4},
- payables:{name:'Accounts Payable',ledgerDepartment:'payables',entry:'6,4',x:6,y:4},
- receivables:{name:'Accounts Receivable',ledgerDepartment:'receivables',entry:'9,4',x:9,y:4},
- purchasing:{name:'Purchasing',ledgerDepartment:'purchasing',entry:'12,4',x:12,y:4},
- warehouse:{name:'Warehouse',ledgerDepartment:'warehouse',entry:'2,4',x:2,y:4},
- sales:{name:'Sales',ledgerDepartment:'sales',entry:'13,4',x:13,y:4},
- treasury:{name:'Treasury',ledgerDepartment:'treasury',entry:'3,8',x:3,y:8},
- it:{name:'IT',ledgerDepartment:'it',entry:'7,8',x:7,y:8},
- marketing:{name:'Marketing',ledgerDepartment:'marketing',entry:'12,8',x:12,y:8}
+ payroll:{name:'Payroll',entry:'3,4',x:3,y:4,ledgers:['Ghost employees','Padded overtime']},
+ payables:{name:'Payables',entry:'6,4',x:6,y:4,ledgers:['Shell company invoices','Duplicate payments']},
+ receivables:{name:'Receivables',entry:'9,4',x:9,y:4,ledgers:['Lapping customer payments','Skimming bad debt write offs']},
+ purchasing:{name:'Purchasing',entry:'12,4',x:12,y:4,ledgers:['Supplier kickbacks','Bid rigging']},
+ warehouse:{name:'Warehouse',entry:'2,4',x:2,y:4,ledgers:['Inventory theft with fake counts','Fictitious inventory']},
+ sales:{name:'Sales',entry:'13,4',x:13,y:4,ledgers:['Channel stuffing','Fake bill and hold revenue']},
+ treasury:{name:'Treasury',entry:'3,8',x:3,y:8,ledgers:['Check tampering','Unauthorized wire transfers']},
+ it:{name:'IT',entry:'7,8',x:7,y:8,ledgers:['Selling customer data','Billing for phantom software licenses']},
+ marketing:{name:'Marketing',entry:'12,8',x:12,y:8,ledgers:['Expense reimbursement fraud','Fake sponsorship payments']}
 };
-const auditSpaces=new Set(['5,4','10,4','5,8','10,8']);
 
-function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
-function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const categories={
+ Suspects:suspects.map(x=>x.name),
+ Motives:motives,
+ Controls:controls,
+ Ledger:Object.values(rooms).flatMap(x=>x.ledgers)
+};
 
+let players=[],activePlayer=0,hasRolled=false,movementLeft=0,diceValue=0;
+let hallwayNodes=[],currentRoom=null,solution={},hands=[],notebook={},pendingRoom=null;
+let suggestionCount=0;
+
+function showScreen(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
 function createGame(){
  const name=document.getElementById('host-name').value.trim();
- if(!name){alert('Please enter your player name.');return}
- players=[{name,host:true,color:colors[0],x:1,y:4,room:null,hand:[]}];
- invitationCode=Math.random().toString(36).substring(2,8).toUpperCase();
- document.getElementById('code-display').textContent=invitationCode;updateLobby();showScreen('lobby');
+ if(!name)return alert('Please enter your player name.');
+ players=[{name,host:true,color:colors[0],x:1,y:4,room:null}];
+ document.getElementById('code-display').textContent=Math.random().toString(36).slice(2,8).toUpperCase();
+ updateLobby();showScreen('lobby');
 }
-
 function addPlayer(){
  if(players.length>=8)return;
  let name='Player '+(players.length+1);
- while(players.some(p=>p.name.trim().toLowerCase()===name.toLowerCase()))name='Guest '+(players.length+1);
- players.push({name,host:false,color:colors[players.length],x:1,y:4,room:null,hand:[]});updateLobby();
+ while(players.some(p=>p.name.toLowerCase()===name.toLowerCase()))name='Guest '+(players.length+1);
+ players.push({name,host:false,color:colors[players.length],x:1,y:4,room:null});
+ updateLobby();
 }
-
 function updateLobby(){
- const list=document.getElementById('player-list');list.innerHTML='';
- players.forEach(p=>{const li=document.createElement('li');const name=document.createElement('span');name.textContent=p.name;li.appendChild(name);if(p.host){const host=document.createElement('span');host.className='host-label';host.textContent='HOST';li.appendChild(host)}list.appendChild(li)});
+ document.getElementById('player-list').innerHTML=players.map(p=>`<li>${escapeHTML(p.name)} ${p.host?'<b class="host-label">HOST</b>':''}</li>`).join('');
  document.getElementById('player-count').textContent=`Players (${players.length}/8)`;
  document.getElementById('add-player-button').disabled=players.length>=8;
  document.getElementById('start-button').disabled=players.length<2;
- document.getElementById('lobby-message').textContent=players.length<2?'Waiting for at least one more player.':'Ready! The host can start the game.';
+ document.getElementById('lobby-message').textContent=players.length<2?'Waiting for another player.':'Ready to start.';
 }
-
-function leaveLobby(){if(confirm('Are you sure you want to leave this lobby?')){players=[];showScreen('main-menu')}}
-
-function joinGame(){
- const name=document.getElementById('join-name').value.trim(),code=document.getElementById('invite-code').value.trim();
- if(!name||!code){alert('Please enter your name and invitation code.');return}
- alert('Joining from another device is not available in this demonstration prototype yet.');
-}
-
-function makeDeck(){
- const all=[
-  ...suspects.map(name=>({category:'Suspect',name,department:suspectDetails[name].department})),
-  ...motives.map(name=>({category:'Motive',name})),
-  ...controls.map(name=>({category:'Control Failure',name})),
-  ...ledgerCards.map(card=>({category:'Ledger',name:card.name,department:card.department,quarter:card.quarter}))
- ];
- solution={
-  Suspect:all.splice(Math.floor(Math.random()*suspects.length),1)[0],
-  Motive:null,'Control Failure':null,Ledger:null
- };
- const take=(category)=>{const index=all.findIndex(c=>c.category===category);return all.splice(index,1)[0]};
- solution.Motive=take('Motive');
- solution['Control Failure']=take('Control Failure');
- solution.Ledger=take('Ledger');
- const shuffled=shuffle(all);players.forEach(p=>p.hand=[]);
- shuffled.forEach((card,i)=>players[i%players.length].hand.push(card));
-}
-
+function leaveLobby(){if(confirm('Leave this lobby?'))showScreen('main-menu')}
+function joinGame(){alert('Joining from another device is not available in this demonstration prototype yet.')}
 function startGame(){
  if(players.length<2)return;
- makeDeck();activePlayer=Math.floor(Math.random()*players.length);
- players.forEach(p=>{p.x=1;p.y=4;p.room=null});
- currentRoom=null;diceValue=0;hasRolled=false;movementLeft=0;turnUsed=false;
- buildBoard();evidenceTab='hand';renderGame();showEvidenceTab('hand');showScreen('game-screen');updateTurnControls();
+ activePlayer=0;players.forEach(p=>{p.x=1;p.y=4;p.room=null});
+ currentRoom=null;hasRolled=false;movementLeft=0;diceValue=0;
+ dealCards();buildBoard();renderGame();renderNotebook();renderCards();showScreen('game-screen');
 }
-
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function dealCards(){
+ const all=[
+  ...suspects.map(x=>({category:'Suspect',name:x.name,description:x.dept})),
+  ...motives.map(x=>({category:'Motive',name:x,description:'Motive card description to be finalized.'})),
+  ...controls.map(x=>({category:'Control Failure',name:x,description:'Control failure description to be finalized.'})),
+  ...Object.values(rooms).flatMap(r=>r.ledgers.map(name=>({category:'Ledger',name,description:`Associated with ${r.name}.`})))
+ ];
+ const groups={
+  Suspect:all.filter(c=>c.category==='Suspect'),
+  Motive:all.filter(c=>c.category==='Motive'),
+  Control:all.filter(c=>c.category==='Control Failure'),
+  Ledger:all.filter(c=>c.category==='Ledger')
+ };
+ solution={
+  Suspect:shuffle(groups.Suspect)[0],
+  Motive:shuffle(groups.Motive)[0],
+  Control:shuffle(groups.Control)[0],
+  Ledger:shuffle(groups.Ledger)[0]
+ };
+ const selected=new Set(Object.values(solution).map(c=>c.name));
+ const remaining=shuffle(all.filter(c=>!selected.has(c.name)));
+ hands=players.map(()=>[]);
+ remaining.forEach((card,i)=>hands[i%players.length].push(card));
+ notebook=players.map(()=>({
+  Suspects:{},Motives:{},Controls:{},Ledger:{}
+ }));
+ players.forEach((p,i)=>{
+  hands[i].forEach(card=>{
+   const key=card.category==='Suspect'?'Suspects':card.category==='Motive'?'Motives':card.category==='Control Failure'?'Controls':'Ledger';
+   notebook[i][key][card.name]='Eliminated';
+  });
+ });
+}
 function buildBoard(){
  const board=document.getElementById('board');
- board.querySelectorAll('.hall-space').forEach(t=>t.remove());
+ board.querySelectorAll('.hall-space').forEach(x=>x.remove());
  hallwayNodes=[];
- for(let x=1;x<=14;x++){hallwayNodes.push({x,y:4});hallwayNodes.push({x,y:8})}
- for(let y=4;y<=8;y++){hallwayNodes.push({x:1,y});hallwayNodes.push({x:14,y})}
+ for(let x=1;x<=14;x++){hallwayNodes.push({x,y:4},{x,y:8})}
+ for(let y=4;y<=8;y++)hallwayNodes.push({x:1,y},{x:14,y});
  hallwayNodes=hallwayNodes.filter((n,i,a)=>a.findIndex(v=>v.x===n.x&&v.y===n.y)===i);
  hallwayNodes.forEach(n=>{
   const key=`${n.x},${n.y}`,tile=document.createElement('button');
-  tile.className='hall-space';tile.id=`space-${n.x}-${n.y}`;tile.dataset.x=n.x;tile.dataset.y=n.y;tile.title='Hallway movement space';tile.onclick=()=>moveTo(n.x,n.y);
-  if(auditSpaces.has(key)){tile.classList.add('audit');tile.textContent='?';tile.title='Audit Twist space (effect not yet implemented)'}
-  else if(Object.values(rooms).some(r=>r.entry===key)){tile.classList.add('entrance');tile.innerHTML='<span class="entrance-mark">↕</span>';tile.title='Department entrance'}
-  else tile.textContent='·';
-  tile.style.gridColumn=n.x;tile.style.gridRow=n.y;board.appendChild(tile);
+  tile.className='hall-space';tile.id=`space-${n.x}-${n.y}`;
+  tile.onclick=()=>moveTo(n.x,n.y);
+  tile.style.gridColumn=n.x;tile.style.gridRow=n.y;
+  tile.textContent=Object.values(rooms).some(r=>r.entry===key)?'↕':'·';
+  board.appendChild(tile);
  });
  renderTokens();
 }
-
-function neighbors(node){return hallwayNodes.filter(n=>Math.abs(n.x-node.x)+Math.abs(n.y-node.y)===1)}
-
+function neighbors(n){return hallwayNodes.filter(v=>Math.abs(v.x-n.x)+Math.abs(v.y-n.y)===1)}
 function distancesFrom(start){
- const distances=new Map(),queue=[{x:start.x,y:start.y,d:0}];
- distances.set(`${start.x},${start.y}`,0);
- while(queue.length){
-  const current=queue.shift();
-  neighbors(current).forEach(next=>{
-   const key=`${next.x},${next.y}`;
-   if(!distances.has(key)){distances.set(key,current.d+1);queue.push({x:next.x,y:next.y,d:current.d+1})}
+ const d=new Map([[`${start.x},${start.y}`,0]]),q=[{...start,d:0}];
+ while(q.length){
+  const c=q.shift();
+  neighbors(c).forEach(n=>{
+   const k=`${n.x},${n.y}`;
+   if(!d.has(k)){d.set(k,c.d+1);q.push({...n,d:c.d+1})}
   });
  }
- return distances;
+ return d;
 }
-
 function rollDice(){
+ const p=players[activePlayer];
  if(hasRolled)return;
- const player=players[activePlayer];
- diceValue=Math.floor(Math.random()*6)+1;
- movementLeft=diceValue;hasRolled=true;turnUsed=true;
- if(player.room){
-  const room=rooms[player.room];player.x=room.x;player.y=room.y;player.room=null;
-  movementLeft=Math.max(0,movementLeft-1);currentRoom=null;
+ if(p.room){
+  p.room=null;const r=rooms[currentRoom];p.x=r.x;p.y=r.y;currentRoom=null;
  }
+ diceValue=Math.floor(Math.random()*6)+1;movementLeft=diceValue;hasRolled=true;
  document.getElementById('dice-result').textContent=diceValue;
- document.getElementById('room-status').textContent=movementLeft?`You rolled ${diceValue}. Choose a highlighted hallway space.`:`You rolled ${diceValue}. Leaving the department used your movement point.`;
- updateTurnControls();showLegalMoves();renderTokens();
+ document.getElementById('roll-button').disabled=true;
+ document.getElementById('end-turn-button').disabled=false;
+ document.getElementById('room-status').textContent=`You rolled ${diceValue}. Select a highlighted hallway space.`;
+ showLegalMoves();renderTokens();
 }
-
 function showLegalMoves(){
- document.querySelectorAll('.hall-space').forEach(tile=>tile.classList.remove('legal','current'));
- const player=players[activePlayer];if(!player||player.room)return;
- const distances=distancesFrom({x:player.x,y:player.y});
- distances.forEach((distance,key)=>{
-  if(distance>0&&distance<=movementLeft){
-   const [x,y]=key.split(',').map(Number);
-   const tile=document.getElementById(`space-${x}-${y}`);
-   if(tile)tile.classList.add('legal');
-  }
+ document.querySelectorAll('.hall-space').forEach(t=>t.classList.remove('legal','current'));
+ const p=players[activePlayer],d=distancesFrom(p);
+ d.forEach((v,k)=>{
+  if(v>0&&v<=movementLeft){const [x,y]=k.split(',').map(Number);document.getElementById(`space-${x}-${y}`)?.classList.add('legal')}
  });
- const current=document.getElementById(`space-${player.x}-${player.y}`);
- if(current)current.classList.add('current');
+ document.getElementById(`space-${p.x}-${p.y}`)?.classList.add('current');
 }
-
 function moveTo(x,y){
  if(!hasRolled||movementLeft<=0)return;
- const player=players[activePlayer],distances=distancesFrom({x:player.x,y:player.y});
- const distance=distances.get(`${x},${y}`);
- if(distance===undefined||distance<1||distance>movementLeft)return;
- player.x=x;player.y=y;movementLeft-=distance;
- if(auditSpaces.has(`${x},${y}`)){
-  alert('You landed on an Audit Twist space. Audit Twist card effects will be added in a later stage.');
-  movementLeft=0;
+ const p=players[activePlayer],d=distancesFrom(p).get(`${x},${y}`);
+ if(!d||d>movementLeft)return;
+ p.x=x;p.y=y;movementLeft-=d;
+ document.getElementById('room-status').textContent=`${movementLeft} movement point(s) remaining.`;
+ showLegalMoves();renderTokens();
+}
+function enterRoom(id){
+ const p=players[activePlayer],r=rooms[id];
+ if(!hasRolled||p.x!==r.x||p.y!==r.y||movementLeft<1)return;
+ p.room=id;currentRoom=id;movementLeft=0;
+ document.getElementById('room-status').textContent=`You entered ${r.name}. Make your suggestion now.`;
+ document.getElementById('board-instructions').textContent=`You are in ${r.name}. Submit a suggestion before ending your turn.`;
+ document.getElementById('end-turn-button').disabled=false;
+ renderTokens();openSuggestion(id);
+}
+function openSuggestion(id){
+ pendingRoom=id;
+ document.getElementById('suggestion-room-label').textContent=`Department: ${rooms[id].name}. Choose one item from each category.`;
+ fillSelect('suspect-select',suspects.map(x=>x.name));
+ fillSelect('motive-select',motives);
+ fillSelect('control-select',controls);
+ fillSelect('ledger-select',rooms[id].ledgers);
+ document.getElementById('suggestion-modal').classList.add('open');
+}
+function fillSelect(id,items){
+ document.getElementById(id).innerHTML='<option value="">Select an option</option>'+items.map(x=>`<option>${escapeHTML(x)}</option>`).join('');
+}
+function closeSuggestion(){document.getElementById('suggestion-modal').classList.remove('open')}
+function submitSuggestion(){
+ const values={
+  Suspect:document.getElementById('suspect-select').value,
+  Motive:document.getElementById('motive-select').value,
+  Control:document.getElementById('control-select').value,
+  Ledger:document.getElementById('ledger-select').value
+ };
+ if(Object.values(values).some(v=>!v))return alert('Please complete all four categories.');
+ closeSuggestion();suggestionCount++;
+ const current=players[activePlayer],otherPlayers=players.map((p,i)=>({p,i})).filter(x=>x.i!==activePlayer);
+ const eligible=otherPlayers.filter(x=>hands[x.i].some(c=>Object.values(values).includes(c.name)));
+ const content=document.getElementById('response-content');
+ if(!eligible.length){
+  content.innerHTML='<p>No other player has a matching card. Your suggestion remains unresolved.</p>';
+ }else{
+  content.innerHTML='<p>Choose an eligible player to respond. Only players with at least one matching card are listed.</p>';
+  eligible.forEach(x=>{
+   const b=document.createElement('button');b.className='response-option';b.textContent=x.p.name;
+   b.onclick=()=>showMatchingCards(x.i,values);
+   content.appendChild(b);
+  });
  }
- document.getElementById('room-status').textContent=movementLeft?`${movementLeft} movement point(s) remaining. Choose another highlighted space or end your turn.`:'Movement complete. You may enter a department if you are at its entrance, or end your turn.';
- updateTurnControls();showLegalMoves();renderTokens();
+ document.getElementById('response-modal').classList.add('open');
+ document.getElementById('room-status').textContent='Suggestion submitted. Resolve the response before ending your turn.';
 }
-
-function enterRoom(roomId){
- if(!hasRolled)return;
- const player=players[activePlayer],room=rooms[roomId];
- if(player.x!==room.x||player.y!==room.y||movementLeft<1)return;
- player.room=roomId;currentRoom=roomId;movementLeft=0;turnUsed=true;
- document.getElementById('room-status').textContent=`You entered ${room.name}. Make a suggestion.`;
- document.getElementById('board-instructions').textContent=`You are in ${room.name}. Your suggestion is limited to Ledger entries assigned to this department.`;
- updateTurnControls();renderTokens();showLegalMoves();openSuggestion(roomId);
+function showMatchingCards(index,values){
+ const matches=hands[index].filter(c=>Object.values(values).includes(c.name));
+ const content=document.getElementById('response-content');
+ content.innerHTML=`<p>${escapeHTML(players[index].name)} has ${matches.length} matching card(s). Select one to reveal privately to the suggesting player.</p>`;
+ matches.forEach(card=>{
+  const b=document.createElement('button');b.className='response-option';b.textContent=card.name;
+  b.onclick=()=>{
+   content.innerHTML=`<h3>Private Card Reveal</h3><p><strong>${escapeHTML(card.name)}</strong></p><p>${escapeHTML(card.description)}</p><p>This reveal is visible in this local demonstration only.</p>`;
+   markEliminated(activePlayer,card.name);
+  };
+  content.appendChild(b);
+ });
 }
-
+function closeResponse(){
+ document.getElementById('response-modal').classList.remove('open');
+ document.getElementById('end-turn-button').disabled=false;
+ renderNotebook();
+}
+function markEliminated(playerIndex,name){
+ const card=hands.find((h,i)=>i===playerIndex)?.find(c=>c.name===name);
+ if(!card)return;
+ // A revealed card is known only to the suggesting player.
+ const key=card.category==='Suspect'?'Suspects':card.category==='Motive'?'Motives':card.category==='Control Failure'?'Controls':'Ledger';
+ notebook[activePlayer][key][name]='Eliminated';
+}
 function renderTokens(){
  document.querySelectorAll('.token').forEach(t=>t.remove());
  players.forEach((p,i)=>{
   if(p.room)return;
-  const tile=document.getElementById(`space-${p.x}-${p.y}`);
-  if(!tile)return;
-  const token=document.createElement('span');
-  token.className='token';token.style.background=p.color;
-  token.style.left=`${3+(i%3)*5}px`;token.style.top=`${3+Math.floor(i/3)*5}px`;
+  const tile=document.getElementById(`space-${p.x}-${p.y}`);if(!tile)return;
+  const token=document.createElement('span');token.className='token';
+  token.style.background=p.color;token.style.left=`${3+(i%3)*5}px`;token.style.top=`${3+Math.floor(i/3)*5}px`;
   token.title=p.name;tile.appendChild(token);
  });
  Object.keys(rooms).forEach(id=>{
-  const button=document.getElementById(`enter-${id}`);
-  if(!button)return;
-  const p=players[activePlayer],r=rooms[id];
-  button.disabled=!hasRolled||p.room!==null||p.x!==r.x||p.y!==r.y||movementLeft<1;
-  button.style.display=button.disabled?'none':'block';
+  const b=document.getElementById(`enter-${id}`),p=players[activePlayer],r=rooms[id];
+  b.disabled=!(hasRolled&&p.x===r.x&&p.y===r.y&&movementLeft>=1);
+  b.style.display=b.disabled?'none':'block';
  });
 }
-
-function showEvidenceTab(tab){
- evidenceTab=tab;
- ['hand','notebook','players'].forEach(t=>{
-  const b=document.getElementById(`tab-${t}`);
-  if(b)b.classList.toggle('active',t===tab);
- });
- renderEvidencePanel();
-}
-
-function renderEvidencePanel(){
- const panel=document.getElementById('evidence-content');
- if(!panel||!players.length)return;
- const player=players[activePlayer];
- if(evidenceTab==='players'){
-  panel.innerHTML=players.map((p,i)=>`<div class="player-card ${i===activePlayer?'active-player':''}"><span class="player-dot" style="background:${p.color}"></span>${escapeHTML(p.name)} ${p.host?'(Host)':''}${i===activePlayer?' — Active':''}</div>`).join('');
-  return;
- }
- if(evidenceTab==='hand'){
-  panel.innerHTML=player.hand.length?player.hand.map(card=>`<div class="evidence-item"><strong>${escapeHTML(card.name)}</strong><small>${escapeHTML(card.category)}${card.category==='Suspect'?` · ${escapeHTML(suspectDetails[card.name].department)}`:''}${card.category==='Ledger'?` · ${escapeHTML(rooms[card.department].name)} · ${card.quarter}`:''}</small><small>${escapeHTML(descriptionFor(card.category,card.name))}</small></div>`).join(''):'<p class="small-muted">No cards assigned.</p>';
-  return;
- }
- const all=[
-  ...suspects.map(name=>({category:'Suspect',name})),
-  ...motives.map(name=>({category:'Motive',name})),
-  ...controls.map(name=>({category:'Control Failure',name})),
-  ...ledgerCards.map(c=>({category:'Ledger',name:c.name,department:c.department,quarter:c.quarter}))
- ];
- const groups=['Suspect','Motive','Control Failure','Ledger'];
- panel.innerHTML=groups.map(group=>
-  `<div class="evidence-item"><strong style="color:#a17a35">${group}</strong></div>`+
-  all.filter(c=>c.category===group).map(c=>{
-   const owned=player.hand.some(h=>h.category===c.category&&h.name===c.name);
-   const meta=c.category==='Suspect'?` · ${suspectDetails[c.name].department}`:c.category==='Ledger'?` · ${rooms[c.department].name} · ${c.quarter}`:'';
-   return `<div class="evidence-item"><strong>${escapeHTML(c.name)}${owned?' <span class="owned"> — IN YOUR HAND</span>':''}</strong><small>${escapeHTML(c.category+meta)}</small><small>${escapeHTML(descriptionFor(c.category,c.name))}</small></div>`;
-  }).join('')
- ).join('');
-}
-
 function renderGame(){
- const player=players[activePlayer];
- document.getElementById('turn-message').textContent=`${player.name}'s turn${player.host?' — Host':''}`;
- renderEvidencePanel();renderTokens();updateTurnControls();
-}
-
-function updateTurnControls(){
- const player=players[activePlayer];if(!player)return;
- const roll=document.getElementById('roll-button'),stay=document.getElementById('stay-button'),end=document.getElementById('end-turn-button');
- roll.disabled=hasRolled;roll.textContent=player.room?'Roll to Leave':'Roll the Die';
- stay.style.display=player.room&&!hasRolled?'block':'none';
- stay.disabled=hasRolled;
- end.disabled=!turnUsed;
-}
-
-function stayAndSuggest(){
- const player=players[activePlayer];if(!player.room||hasRolled)return;
- turnUsed=true;
- document.getElementById('room-status').textContent=`You chose to stay in ${rooms[player.room].name}. Make another suggestion without rolling.`;
- updateTurnControls();openSuggestion(player.room);
-}
-
-function openSuggestion(roomId){
- const room=rooms[roomId],choices=ledgerCards.filter(c=>c.department===room.ledgerDepartment);
- const panel=document.getElementById('suggestion-panel');
- panel.innerHTML=`<h2 id="suggestion-title">Make a Suggestion — ${escapeHTML(room.name)}</h2>
- <p class="modal-intro">Choose one option from each category. The Ledger list only includes entries assigned to ${escapeHTML(room.name)}.</p>
- <div class="suggestion-field"><label for="suggest-suspect">Suspect</label><select id="suggest-suspect"><option value="">Select a Suspect</option>${suspects.map(v=>`<option value="${escapeHTML(v)}">${escapeHTML(v)} — ${escapeHTML(suspectDetails[v].department)}</option>`).join('')}</select><div class="description-preview" id="preview-suspect">Select a suspect to see their department and role.</div></div>
- <div class="suggestion-field"><label for="suggest-motive">Motive</label><select id="suggest-motive"><option value="">Select a Motive</option>${motives.map(v=>`<option>${escapeHTML(v)}</option>`).join('')}</select><div class="description-preview" id="preview-motive">Select a motive to read what it means.</div></div>
- <div class="suggestion-field"><label for="suggest-control">Control Failure</label><select id="suggest-control"><option value="">Select a Control Failure</option>${controls.map(v=>`<option>${escapeHTML(v)}</option>`).join('')}</select><div class="description-preview" id="preview-control">Select a control failure to read what it means.</div></div>
- <div class="suggestion-field"><label for="suggest-ledger">Ledger</label><select id="suggest-ledger"><option value="">Select a Ledger Entry</option>${choices.map(c=>`<option value="${escapeHTML(c.name)}">${escapeHTML(c.name)} — ${c.quarter}</option>`).join('')}</select><div class="description-preview" id="preview-ledger">Select a Ledger entry to read what it means.</div></div>
- <p class="small-muted">The department restriction applies only to the Ledger selection. You may still select an option even if you have marked it eliminated in your notebook.</p>
- <div class="modal-actions"><button class="primary-button" id="submit-suggestion" onclick="submitSuggestion()" disabled>Submit Suggestion</button><button class="secondary-button" onclick="closeSuggestion()">Cancel</button></div>`;
- ['suggest-suspect','suggest-motive','suggest-control','suggest-ledger'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{checkSuggestionReady();updateSuggestionPreviews()}));
- document.getElementById('suggestion-modal').classList.add('open');
-}
-
-function updateSuggestionPreviews(){
- const fields=[['suggest-suspect','preview-suspect','Suspect'],['suggest-motive','preview-motive','Motive'],['suggest-control','preview-control','Control Failure'],['suggest-ledger','preview-ledger','Ledger']];
- fields.forEach(([selectId,previewId,category])=>{
-  const select=document.getElementById(selectId),preview=document.getElementById(previewId);
-  if(select&&preview){
-   const name=select.value;
-   preview.textContent=name?descriptionFor(category,name)+(category==='Ledger'?` Department: ${rooms[ledgerCards.find(c=>c.name===name).department].name}. Quarter: ${ledgerCards.find(c=>c.name===name).quarter}.`:''):'Select an option to see its description.';
-  }
- });
-}
-
-function checkSuggestionReady(){
- const ready=['suggest-suspect','suggest-motive','suggest-control','suggest-ledger'].every(id=>document.getElementById(id).value);
- document.getElementById('submit-suggestion').disabled=!ready;
-}
-
-function submitSuggestion(){
- const values={
-  Suspect:document.getElementById('suggest-suspect').value,
-  Motive:document.getElementById('suggest-motive').value,
-  'Control Failure':document.getElementById('suggest-control').value,
-  Ledger:document.getElementById('suggest-ledger').value
- };
- if(Object.values(values).some(v=>!v))return;
- currentSuggestion=values;
- const eligible=[];
- players.forEach((p,i)=>{
-  if(i===activePlayer)return;
-  const matching=p.hand.filter(card=>values[card.category]===card.name);
-  if(matching.length)eligible.push({index:i,matching});
- });
- if(!eligible.length){
-  const suggester=players[activePlayer].name;
-  document.getElementById('suggestion-panel').innerHTML=`<h2>No Matching Cards</h2><p class="modal-intro">No other player has a card matching your suggestion. This result is private to ${escapeHTML(suggester)} in this prototype.</p><div class="private-card"><strong>Suggestion submitted</strong>${Object.entries(values).map(([k,v])=>`<div>${escapeHTML(k)}: ${escapeHTML(v)}</div>`).join('')}</div><div class="modal-actions"><button class="primary-button" onclick="finishSuggestion()">Return to the Board</button></div>`;
-  return;
- }
- document.getElementById('suggestion-panel').innerHTML=`<h2>Choose a Responder</h2><p class="modal-intro">These are the other players who hold at least one card matching your suggestion. Select one eligible player to respond.</p><div class="choice-list">${eligible.map(p=>`<button onclick="chooseResponder(${p.index})">${escapeHTML(players[p.index].name)}</button>`).join('')}</div><div class="modal-actions"><button class="secondary-button" onclick="closeSuggestion()">Cancel</button></div>`;
-}
-
-function chooseResponder(index){
- selectedResponder={index,matching:players[index].hand.filter(card=>currentSuggestion[card.category]===card.name)};
- const responder=players[index];
- document.getElementById('suggestion-panel').innerHTML=`<h2>${escapeHTML(responder.name)} — Choose a Card</h2><p class="modal-intro">In this prototype, this step simulates the selected responder privately viewing their matching cards. Choose exactly one card to reveal to ${escapeHTML(players[activePlayer].name)}.</p><div class="choice-list">${selectedResponder.matching.map((card,i)=>`<button onclick="revealCard(${i})">${escapeHTML(card.category)}: ${escapeHTML(card.name)}</button>`).join('')}</div>`;
-}
-
-function revealCard(cardIndex){
- const card=selectedResponder.matching[cardIndex],suggester=players[activePlayer].name,responder=players[selectedResponder.index].name;
- document.getElementById('suggestion-panel').innerHTML=`<h2>Private Card Reveal</h2><p class="modal-intro">This card is shown to the suggesting player only in the intended game flow. This single-screen prototype cannot technically hide it from someone looking at the same device.</p><div class="private-card"><strong>${escapeHTML(card.name)}</strong><div>${escapeHTML(card.category)}</div>${card.category==='Suspect'?`<div>${escapeHTML(suspectDetails[card.name].department)}</div>`:''}${card.category==='Ledger'?`<div>${escapeHTML(rooms[card.department]?.name||card.department)} · ${card.quarter}</div>`:''}<p>${escapeHTML(descriptionFor(card.category,card.name))}</p><p class="small-muted">Shown by ${escapeHTML(responder)} to ${escapeHTML(suggester)}.</p></div><div class="modal-actions"><button class="primary-button" onclick="finishSuggestion()">Return to the Board</button></div>`;
-}
-
-function finishSuggestion(){
- closeSuggestion();
- document.getElementById('room-status').textContent='Suggestion resolved. You may end your turn.';
- turnUsed=true;updateTurnControls();
-}
-
-function closeSuggestion(){document.getElementById('suggestion-modal').classList.remove('open')}
-
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-}
-
-function endTurn(){
- if(!turnUsed)return;
- activePlayer=(activePlayer+1)%players.length;hasRolled=false;diceValue=0;movementLeft=0;turnUsed=false;currentSuggestion=null;selectedResponder=null;
- document.getElementById('dice-result').textContent='—';
  const p=players[activePlayer];
- document.getElementById('room-status').textContent=p.room?`You are in ${rooms[p.room].name}. Roll to leave or stay and make a suggestion.`:'You are in the hallway. Roll to move.';
- document.getElementById('board-instructions').textContent=p.room?`You are in ${rooms[p.room].name}. You may stay and make a suggestion or roll to leave.`:'Roll the die to move through connected hallway spaces. Enter a department from its marked entrance.';
+ document.getElementById('turn-message').textContent=`${p.name}'s turn${activePlayer===0?' — Your Turn':''}`;
+ document.getElementById('game-players').innerHTML=players.map((x,i)=>`<div class="player-card ${i===activePlayer?'active-player':''}"><span class="player-dot" style="background:${x.color}"></span>${escapeHTML(x.name)} ${x.host?'(Host)':''}${i===activePlayer?' — Active':''}</div>`).join('');
+ renderTokens();renderNotebook();renderCards();
+}
+function showPanel(which){
+ document.getElementById('notebook-panel').style.display=which==='notebook'?'block':'none';
+ document.getElementById('cards-panel').style.display=which==='cards'?'block':'none';
+ document.getElementById('notebook-tab').classList.toggle('selected',which==='notebook');
+ document.getElementById('cards-tab').classList.toggle('selected',which==='cards');
+}
+function renderNotebook(){
+ if(!notebook[activePlayer])return;
+ const keys={Suspects:'Suspects',Motives:'Motives',Controls:'Controls',Ledger:'Ledger'};
+ let html='';
+ Object.entries(keys).forEach(([label,key])=>{
+  html+=`<h4>${label}</h4>`;
+  categories[key].forEach(name=>{
+   const status=notebook[activePlayer][key][name]||'Possible';
+   html+=`<div class="notebook-row ${status==='Eliminated'?'eliminated':''}">${escapeHTML(name)}<select onchange="setNotebookStatus('${key}',${JSON.stringify(name)},this.value)"><option ${status==='Possible'?'selected':''}>Possible</option><option ${status==='Unsure'?'selected':''}>Unsure</option><option ${status==='Eliminated'?'selected':''}>Eliminated</option></select></div>`;
+  });
+ });
+ document.getElementById('notebook-content').innerHTML=html;
+}
+function setNotebookStatus(key,name,value){
+ notebook[activePlayer][key][name]=value;renderNotebook();
+}
+function renderCards(){
+ if(!hands[activePlayer])return;
+ document.getElementById('my-cards-content').innerHTML=hands[activePlayer].map(c=>`<div class="card-row"><strong>${escapeHTML(c.name)}</strong><small>${escapeHTML(c.category)} · ${escapeHTML(c.description)}</small></div>`).join('')||'<p>No cards.</p>';
+}
+function endTurn(){
+ if(!hasRolled)return;
+ if(document.getElementById('suggestion-modal').classList.contains('open')||document.getElementById('response-modal').classList.contains('open'))return;
+ activePlayer=(activePlayer+1)%players.length;hasRolled=false;movementLeft=0;diceValue=0;currentRoom=players[activePlayer].room;
+ document.getElementById('dice-result').textContent='—';
+ document.getElementById('roll-button').disabled=false;
+ document.getElementById('end-turn-button').disabled=true;
+ const p=players[activePlayer];
+ document.getElementById('room-status').textContent=p.room?`You are in ${rooms[p.room].name}. You may stay and suggest again, or roll to leave.`:'You are in the hallway. Roll to move.';
+ document.getElementById('board-instructions').textContent=p.room?`You are in ${rooms[p.room].name}. Stay to suggest again, or roll to leave.`:'Roll the die to move through connected hallway spaces.';
  renderGame();showLegalMoves();
 }
-
-function returnToMenu(){
- if(confirm('Return to the main menu? Your current demonstration game will end.')){
-  closeSuggestion();showScreen('main-menu');
- }
-}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function returnToMenu(){if(confirm('End this demonstration game and return to the main menu?'))showScreen('main-menu')}
 </script>
 </body>
 </html>
