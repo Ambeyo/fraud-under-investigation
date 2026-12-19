@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -84,7 +83,8 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1.05;margin:18px 0}
 .notebook-name{flex:1;min-width:0}
 .notebook-meta{color:#77808a;font-size:11px;white-space:nowrap}
 .notebook-mark{flex:0 0 14px;width:14px;text-align:center;font-size:17px;font-weight:bold}
-.notebook-row.possible .notebook-mark{color:#d2a12c}
+.notebook-row.possible{background:#d2a12c;color:#263448;border-bottom-color:#a17a35}
+.notebook-row.possible .notebook-mark{color:#263448}
 .notebook-row.eliminated .notebook-name{text-decoration:line-through;text-decoration-thickness:1.5px;color:#858b94}
 .notebook-row.eliminated .notebook-mark{color:#858b94}
 .notebook-description{padding:0 25px 7px 5px;border-bottom:1px solid #e1e1e1;color:#78818b;font-size:11px;line-height:1.4}
@@ -116,6 +116,12 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1.05;margin:18px 0}
 .private-card strong{display:block;font-size:18px;margin-bottom:7px}
 .small-muted{font-size:12px;color:#65717c;line-height:1.5}
 .handoff{text-align:center;padding:10px 0}
+.endgame-panel{width:min(720px,100%);margin:auto;padding:30px;background:white;border:1px solid #c8c8c0}
+.endgame-panel h2{font-size:32px;margin:0 0 12px}
+.solution-list{display:grid;gap:8px;margin:18px 0}
+.solution-item{padding:12px;background:#f4f3ef;border-left:4px solid #a17a35}
+.solution-item strong{display:block;margin-bottom:4px}
+#debrief-countdown{font-size:28px;font-weight:bold;text-align:center;margin:16px 0;color:#a17a35}
 .handoff h2{font-size:25px}
 @media(max-width:1000px){.game-columns{grid-template-columns:minmax(0,1fr) 350px}.board{min-height:490px;grid-template-rows:repeat(11,minmax(32px,1fr))}}
 @media(max-width:760px){.game-columns{grid-template-columns:1fr}.board{min-height:440px}.side-panel{width:100%}}
@@ -205,14 +211,14 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1.05;margin:18px 0}
       <div class="department receivables"><h3>RECEIVABLES</h3><div class="room-detail">▣ ▤</div><p>Customer balances &amp; collections</p><button class="room-enter" id="enter-receivables" onclick="enterRoom('receivables')">ENTER</button></div>
       <div class="department purchasing"><h3>PURCHASING</h3><div class="room-detail">▥ ▤</div><p>Vendors &amp; procurement</p><button class="room-enter" id="enter-purchasing" onclick="enterRoom('purchasing')">ENTER</button></div>
       <div class="department warehouse"><h3>WAREHOUSE</h3><div class="room-detail">▣ ▧ ▣</div><p>Inventory &amp; receiving</p><button class="room-enter" id="enter-warehouse" onclick="enterRoom('warehouse')">ENTER</button></div>
-      <div class="department boardroom"><h3>BOARDROOM</h3><div class="room-detail">▰ ▰ ▰</div><p>Executive oversight &amp; financial reporting</p><span class="restricted">FINAL ACCUSATION ONLY</span></div>
+      <div class="department boardroom"><h3>BOARDROOM</h3><div class="room-detail">▰ ▰ ▰</div><p>Executive oversight &amp; financial reporting</p><span class="restricted">FINAL ACCUSATION ONLY</span><button class="room-enter" id="enter-boardroom" onclick="enterBoardroom()" style="display:none">ENTER BOARDROOM</button></div>
       <div class="department sales"><h3>SALES</h3><div class="room-detail">▥ ▤</div><p>Sales orders &amp; revenue</p><button class="room-enter" id="enter-sales" onclick="enterRoom('sales')">ENTER</button></div>
       <div class="department treasury"><h3>TREASURY</h3><div class="room-detail">▣ ▤</div><p>Bank accounts &amp; cash</p><button class="room-enter" id="enter-treasury" onclick="enterRoom('treasury')">ENTER</button></div>
       <div class="department it"><h3>IT</h3><div class="room-detail">▥ ▥ ▥</div><p>Systems &amp; access controls</p><button class="room-enter" id="enter-it" onclick="enterRoom('it')">ENTER</button></div>
       <div class="department marketing"><h3>MARKETING</h3><div class="room-detail">▤ ▣</div><p>Campaigns &amp; sponsorships</p><button class="room-enter" id="enter-marketing" onclick="enterRoom('marketing')">ENTER</button></div>
      </div>
     </div>
-    <div class="board-instructions" id="board-instructions">Roll the die to move through connected hallway spaces. Enter a department from its marked entrance.</div>
+    <div class="board-instructions" id="board-instructions">Roll the die to move through connected hallway spaces. Enter a department from its marked entrance, or reach the Boardroom entrance to make a final accusation.</div>
    </div>
 
    <aside class="side-panel">
@@ -235,6 +241,20 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1.05;margin:18px 0}
     <p class="prototype-note">This is a local pass-and-play prototype. Players take turns using the same screen; private card reveals are simulated, not secured.</p>
     <button class="back-button" onclick="returnToMenu()">Return to Main Menu</button>
    </aside>
+  </div>
+ </div>
+</section>
+
+<section id="end-game-screen" class="screen content-screen">
+ <div class="endgame-panel">
+  <div class="eyebrow">Fraud: Under Investigation</div>
+  <h2 id="endgame-heading">Case Closed!</h2>
+  <p id="endgame-message" class="modal-intro"></p>
+  <h3>Revealed Solution</h3>
+  <div class="solution-list" id="endgame-solution"></div>
+  <div class="modal-actions">
+   <button class="primary" onclick="startNewGameSamePlayers()">New Game with Same Players</button>
+   <button class="secondary" onclick="returnToMenu()">Return to Main Menu</button>
   </div>
  </div>
 </section>
@@ -309,7 +329,8 @@ const ROOMS={
  sales:{name:'Sales',ledgerDepartment:'sales',x:13,y:4},
  treasury:{name:'Treasury',ledgerDepartment:'treasury',x:3,y:8},
  it:{name:'IT',ledgerDepartment:'it',x:7,y:8},
- marketing:{name:'Marketing',ledgerDepartment:'marketing',x:12,y:8}
+ marketing:{name:'Marketing',ledgerDepartment:'marketing',x:12,y:8},
+ boardroom:{name:'Boardroom',x:7,y:4,finalOnly:true}
 };
 
 const AUDIT_SPACES=new Set(['5,4','10,4','5,8','10,8']);
@@ -331,6 +352,9 @@ let selectedResponder=null;
 let responderMatchingCards=[];
 let responderCard=null;
 let responsePhase='';
+let gameOver=false;
+let debriefInterval=null;
+let gameEnding=null;
 
 function $(id){return document.getElementById(id)}
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
@@ -350,7 +374,7 @@ function createGame(){
  showScreen('lobby');
 }
 function makePlayer(name,host,index){
- return {name,host,color:COLORS[index],x:1,y:4,room:null,hand:[],notebookMarks:{}};
+ return {name,host,color:COLORS[index],x:1,y:4,room:null,hand:[],notebookMarks:{},eliminated:false};
 }
 function addPlayer(){
  if(players.length>=8)return;
@@ -394,10 +418,12 @@ function makeDeck(){
 }
 function startGame(){
  if(players.length<2)return;
+ players=shuffle(players);
+ players.forEach(p=>{p.eliminated=false;p.x=1;p.y=4;p.room=null});
  makeDeck();
  activePlayer=0;
- players.forEach(p=>{p.x=1;p.y=4;p.room=null});
- hasRolled=false;movementLeft=0;turnUsed=false;diceValue=0;currentRoom=null;
+ hasRolled=false;movementLeft=0;turnUsed=false;diceValue=0;currentRoom=null;gameOver=false;gameEnding=null;
+ if(debriefInterval){clearInterval(debriefInterval);debriefInterval=null;}
  investigationLog=['The investigation has begun.'];
  buildBoard();
  evidenceTab='hand';
@@ -421,7 +447,8 @@ function buildBoard(){
   tile.title='Hallway movement space';
   tile.onclick=()=>moveTo(n.x,n.y);
   if(AUDIT_SPACES.has(key)){tile.classList.add('audit');tile.textContent='?';tile.title='Audit Twist space'}
-  else if(Object.values(ROOMS).some(r=>`${r.x},${r.y}`===key)){tile.innerHTML='<span class="entrance-mark">↕</span>';tile.title='Department entrance'}
+  else if(key==='7,4'){tile.innerHTML='<span class="entrance-mark">BR</span>';tile.title='Boardroom entrance'}
+  else if(Object.entries(ROOMS).some(([id,r])=>id!=='boardroom'&&`${r.x},${r.y}`===key)){tile.innerHTML='<span class="entrance-mark">↕</span>';tile.title='Department entrance'}
   else tile.textContent='·';
   tile.style.gridColumn=n.x;tile.style.gridRow=n.y;
   board.appendChild(tile);
@@ -443,7 +470,7 @@ function distancesFrom(start){
 }
 function rollDice(){
  const player=players[activePlayer];
- if(hasRolled||responsePhase)return;
+ if(hasRolled||responsePhase||gameOver||player.eliminated)return;
  const leavingRoom=!!player.room;
  diceValue=Math.floor(Math.random()*6)+1;
  hasRolled=true;turnUsed=true;
@@ -473,7 +500,7 @@ function showLegalMoves(){
  if(current)current.classList.add('current');
 }
 function moveTo(x,y){
- if(!hasRolled||movementLeft<=0||players[activePlayer].room)return;
+ if(!hasRolled||movementLeft<=0||players[activePlayer].room||gameOver)return;
  const player=players[activePlayer];
  const distances=distancesFrom({x:player.x,y:player.y});
  const distance=distances.get(`${x},${y}`);
@@ -496,6 +523,79 @@ function enterRoom(roomId){
  updateTurnControls();renderTokens();showLegalMoves();
  openSuggestion(roomId);
 }
+function enterBoardroom(){
+ const player=players[activePlayer],room=ROOMS.boardroom;
+ if(gameOver||!hasRolled||player.eliminated||player.room||player.x!==room.x||player.y!==room.y||movementLeft<1)return;
+ player.room='boardroom';currentRoom='boardroom';movementLeft=0;turnUsed=true;
+ $('room-status').textContent='You entered the Boardroom. Make your final accusation when ready.';
+ $('board-instructions').textContent='The Boardroom is reserved for final accusations.';
+ updateTurnControls();renderTokens();showLegalMoves();openFinalAccusation();
+}
+function openFinalAccusation(){
+ if(gameOver||players[activePlayer].room!=='boardroom'||players[activePlayer].eliminated)return;
+ const fields=[['Suspect',SUSPECTS],['Motive',MOTIVES],['Control Failure',CONTROL_FAILURES],['Ledger',LEDGER_CARDS]];
+ const fieldHTML=fields.map(([category,items])=>{
+  const id='a-'+category.toLowerCase().replace(/ /g,'-');
+  return `<div class="suggestion-field"><label for="${id}">${category}</label><select id="${id}"><option value="">Select ${category}</option>${items.map(item=>`<option value="${escapeHTML(item.name)}">${escapeHTML(item.name)}</option>`).join('')}</select></div>`;
+ }).join('');
+ openModal(`<h2>Final Accusation</h2><p class="modal-intro">You have reached the Boardroom. Select the suspect, motive, control failure, and ledger entry you believe make up the fraud. You only get one final accusation.</p>${fieldHTML}<div class="modal-actions"><button class="primary" id="submit-accusation" disabled onclick="submitFinalAccusation()">Submit Final Accusation</button><button class="secondary" onclick="cancelFinalAccusation()">Cancel</button></div>`);
+ const ids=['a-suspect','a-motive','a-control-failure','a-ledger'];
+ ids.forEach(id=>$(id).addEventListener('change',()=>{$('submit-accusation').disabled=!ids.every(field=>$(field).value)}));
+}
+function cancelFinalAccusation(){
+ closeModal();
+ $('room-status').textContent='You are in the Boardroom. You may stay and make your final accusation on a later turn, or roll to leave.';
+ turnUsed=true;updateTurnControls();
+}
+function submitFinalAccusation(){
+ if(gameOver)return;
+ const guess={'Suspect':$('a-suspect').value,'Motive':$('a-motive').value,'Control Failure':$('a-control-failure').value,'Ledger':$('a-ledger').value};
+ if(Object.values(guess).some(value=>!value))return;
+ const correct=Object.keys(guess).every(category=>solution[category]&&solution[category].name===guess[category]);
+ const player=players[activePlayer];
+ if(correct){
+  addLog(`${player.name} made the correct final accusation and solved the case.`);
+  finishGame('winner',player);
+ }else{
+  player.eliminated=true;
+  addLog(`${player.name} made an incorrect final accusation and was eliminated from making further accusations.`);
+  openModal(`<h2>Incorrect Accusation</h2><p class="modal-intro">Your accusation was incorrect. You are eliminated from taking regular turns and making further accusations, but your cards remain in your hand and you may still respond if another player selects you.</p><div class="modal-actions"><button class="primary" onclick="continueAfterIncorrectAccusation()">Continue Investigation</button></div>`);
+ }
+}
+function continueAfterIncorrectAccusation(){closeModal();advanceTurn();}
+function finishGame(outcome,winner=null){
+ if(gameOver)return;
+ gameOver=true;gameEnding={outcome,winnerName:winner?winner.name:null};
+ hasRolled=false;movementLeft=0;turnUsed=false;responsePhase='';
+ closeModal();
+ const solutionHTML=['Suspect','Motive','Control Failure','Ledger'].map(category=>`<div class="solution-item"><strong>${category}</strong>${escapeHTML(solution[category].name)}<div class="small-muted">${escapeHTML(solution[category].description)}</div></div>`).join('');
+ const heading=outcome==='winner'?'Case Closed!':'The Case Went Cold';
+ const message=outcome==='winner'?`${escapeHTML(winner.name)} correctly identified the fraud. Congratulations! The solution is revealed below.`:'No eligible player made a correct final accusation. The case has gone cold, and the solution is revealed below.';
+ openModal(`<div class="handoff"><h2>${heading}</h2><p class="modal-intro">${message}</p><div class="solution-list">${solutionHTML}</div><p class="modal-intro">The two-minute debrief begins now. Discuss the evidence and how the fraud was uncovered.</p><div id="debrief-countdown">2:00</div><p class="small-muted">The End of Game screen will appear when the debrief ends.</p></div>`);
+ let remaining=120;
+ if(debriefInterval)clearInterval(debriefInterval);
+ debriefInterval=setInterval(()=>{
+  remaining--;
+  const display=$('debrief-countdown');
+  if(display)display.textContent=`${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`;
+  if(remaining<=0){clearInterval(debriefInterval);debriefInterval=null;showEndGameScreen();}
+ },1000);
+}
+function showEndGameScreen(){
+ if(!gameEnding)return;
+ closeModal();
+ $('endgame-heading').textContent=gameEnding.outcome==='winner'?'Case Closed!':'The Case Went Cold';
+ $('endgame-message').textContent=gameEnding.outcome==='winner'?`${gameEnding.winnerName} solved the case! The previous host remains the host for the next game.`:'The investigation ended without a correct accusation. The previous host remains the host for the next game.';
+ $('endgame-solution').innerHTML=['Suspect','Motive','Control Failure','Ledger'].map(category=>`<div class="solution-item"><strong>${category}</strong>${escapeHTML(solution[category].name)}<div class="small-muted">${escapeHTML(solution[category].description)}</div></div>`).join('');
+ showScreen('end-game-screen');
+}
+function startNewGameSamePlayers(){
+ if(debriefInterval){clearInterval(debriefInterval);debriefInterval=null;}
+ closeModal();
+ players.forEach(player=>{player.eliminated=false;player.hand=[];player.notebookMarks={};player.room=null;player.x=1;player.y=4});
+ startGame();
+}
+
 function renderTokens(){
  document.querySelectorAll('.token').forEach(t=>t.remove());
  players.forEach((p,i)=>{
@@ -509,6 +609,7 @@ function renderTokens(){
  });
  Object.keys(ROOMS).forEach(id=>{
   const button=$(`enter-${id}`),p=players[activePlayer],room=ROOMS[id];
+  if(!button)return;
   button.disabled=!hasRolled||!!p.room||p.x!==room.x||p.y!==room.y||movementLeft<1;
   button.style.display=button.disabled?'none':'block';
  });
@@ -594,7 +695,7 @@ function renderEvidencePanel(){
  }
  panel.innerHTML=players.map((p,i)=>`<div class="player-card ${i===activePlayer?'active-player':''}">
   <span class="player-dot" style="background:${p.color}"></span>${escapeHTML(p.name)}
-  ${p.host?'(Host)':''}${i===activePlayer?' — Active Player':''}
+  ${p.host?'(Host)':''}${p.eliminated?' — Eliminated':''}${i===activePlayer?' — Active Player':''}
  </div>`).join('');
 }
 function renderGame(){
@@ -605,15 +706,16 @@ function renderGame(){
 function updateTurnControls(){
  const p=players[activePlayer];
  if(!p)return;
- $('roll-button').disabled=hasRolled||!!responsePhase;
+ $('roll-button').disabled=hasRolled||!!responsePhase||gameOver||p.eliminated;
  $('roll-button').textContent=p.room?'Roll to Leave':'Roll the Die';
- $('stay-button').style.display=p.room&&!hasRolled?'block':'none';
- $('stay-button').disabled=hasRolled;
- $('end-turn-button').disabled=!turnUsed||!!responsePhase;
+ $('stay-button').style.display=p.room&&!hasRolled&&!p.eliminated?'block':'none';
+ $('stay-button').disabled=hasRolled||p.eliminated;
+ $('end-turn-button').disabled=!turnUsed||!!responsePhase||gameOver;
 }
 function stayAndSuggest(){
  const p=players[activePlayer];
- if(!p.room||hasRolled)return;
+ if(!p.room||hasRolled||p.eliminated||gameOver)return;
+ if(p.room==='boardroom'){openFinalAccusation();return;}
  turnUsed=true;
  $('room-status').textContent=`You chose to stay in ${ROOMS[p.room].name}. Make another suggestion without rolling.`;
  updateTurnControls();
@@ -759,8 +861,18 @@ function finishResponse(){
 }
 
 function endTurn(){
- if(!turnUsed||responsePhase)return;
- activePlayer=(activePlayer+1)%players.length;
+ if(!turnUsed||responsePhase||gameOver)return;
+ advanceTurn();
+}
+function advanceTurn(){
+ if(gameOver)return;
+ let next=-1;
+ for(let step=1;step<=players.length;step++){
+  const index=(activePlayer+step)%players.length;
+  if(!players[index].eliminated){next=index;break;}
+ }
+ if(next===-1){finishGame('cold');return;}
+ activePlayer=next;
  hasRolled=false;movementLeft=0;turnUsed=false;diceValue=0;
  currentSuggestion=null;selectedResponder=null;responderMatchingCards=[];responderCard=null;responsePhase='';
  $('dice-result').textContent='—';
@@ -786,7 +898,8 @@ function beginPlayerTurn(){
 }
 function returnToMenu(){
  if(confirm('Return to the main menu? Your current game will end.')){
-  closeModal();players=[];showScreen('main-menu');
+  if(debriefInterval){clearInterval(debriefInterval);debriefInterval=null;}
+  closeModal();players=[];gameOver=false;gameEnding=null;showScreen('main-menu');
  }
 }
 </script>
