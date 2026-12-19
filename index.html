@@ -42,23 +42,23 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1.05;margin:18px 0}
 .turn-message{padding:10px 14px;background:#e7eee8;border:1px solid #aabdaf;color:#294b3a;font-weight:bold}
 .game-columns{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(390px,1fr);gap:12px;align-items:start}
 .board-frame{padding:7px;background:white;border:1px solid #c8c8c0}
-.board{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));grid-template-rows:repeat(11,minmax(39px,1fr));gap:3px;min-height:560px;background:#26384b;padding:5px}
+.board{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));grid-template-rows:repeat(11,minmax(39px,1fr));gap:3px;min-height:560px;background:#26384b;padding:5px}
 .department{display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;padding:8px 3px;color:white;text-align:center;border:2px solid #172536;overflow:hidden}
 .department h3{margin:0;padding:5px 3px;max-width:100%;background:#202d3d;border:1px solid #c49a4a;color:#f1d18a;font-size:clamp(8px,1vw,13px)}
 .department p{margin:0;font-size:10px;color:#f1f1ed}
 .room-detail{font-size:23px;opacity:.8}
 .room-enter{padding:5px 8px;border:1px solid #f1d18a;background:#26384b;color:white;font-size:10px}
 .room-enter:disabled{display:none}
-.payroll{grid-column:2/5;grid-row:1/4;background:#245b49}
-.payables{grid-column:5/8;grid-row:1/4;background:#65442e}
-.receivables{grid-column:8/11;grid-row:1/4;background:#24616a}
-.purchasing{grid-column:11/14;grid-row:1/4;background:#795a35}
-.warehouse{grid-column:2/5;grid-row:5/8;background:#66604b}
-.boardroom{grid-column:5/11;grid-row:5/8;background:#59432f}
-.sales{grid-column:11/14;grid-row:5/8;background:#773c3c}
-.treasury{grid-column:2/5;grid-row:9/12;background:#71602d}
-.it{grid-column:5/11;grid-row:9/12;background:#34465e}
-.marketing{grid-column:11/14;grid-row:9/12;background:#713e59}
+.payroll{grid-column:3/6;grid-row:1/4;background:#245b49}
+.payables{grid-column:6/9;grid-row:1/4;background:#65442e}
+.receivables{grid-column:9/12;grid-row:1/4;background:#24616a}
+.purchasing{grid-column:12/15;grid-row:1/4;background:#795a35}
+.warehouse{grid-column:1/3;grid-row:5/8;background:#66604b}
+.boardroom{grid-column:6/12;grid-row:5/8;background:#59432f}
+.sales{grid-column:15/17;grid-row:5/8;background:#773c3c}
+.treasury{grid-column:3/6;grid-row:9/12;background:#71602d}
+.it{grid-column:6/12;grid-row:9/12;background:#34465e}
+.marketing{grid-column:12/15;grid-row:9/12;background:#713e59}
 .boardroom .restricted{color:#f1d18a;font-size:11px;font-weight:bold}
 .hall-space{display:flex;align-items:center;justify-content:center;min-width:0;padding:0;background:#d1d3df;border:1px solid #a4a9ba;color:#26384b;font-size:10px;position:relative}
 .hall-space.legal{background:#e8d8ae;border:2px solid #a17a35}
@@ -321,16 +321,16 @@ const LEDGER_CARDS=[
 ];
 
 const ROOMS={
- payroll:{name:'Payroll',ledgerDepartment:'payroll',x:3,y:4},
- payables:{name:'Accounts Payable',ledgerDepartment:'payables',x:6,y:4},
- receivables:{name:'Accounts Receivable',ledgerDepartment:'receivables',x:9,y:4},
- purchasing:{name:'Purchasing',ledgerDepartment:'purchasing',x:12,y:4},
- warehouse:{name:'Warehouse',ledgerDepartment:'warehouse',x:2,y:4},
- sales:{name:'Sales',ledgerDepartment:'sales',x:13,y:4},
- treasury:{name:'Treasury',ledgerDepartment:'treasury',x:3,y:8},
- it:{name:'IT',ledgerDepartment:'it',x:7,y:8},
- marketing:{name:'Marketing',ledgerDepartment:'marketing',x:12,y:8},
- boardroom:{name:'Boardroom',x:7,y:4,finalOnly:true}
+ payroll:{name:'Payroll',ledgerDepartment:'payroll',x:4,y:4},
+ payables:{name:'Accounts Payable',ledgerDepartment:'payables',x:7,y:4},
+ receivables:{name:'Accounts Receivable',ledgerDepartment:'receivables',x:10,y:4},
+ purchasing:{name:'Purchasing',ledgerDepartment:'purchasing',x:13,y:4},
+ warehouse:{name:'Warehouse',ledgerDepartment:'warehouse',x:3,y:6},
+ sales:{name:'Sales',ledgerDepartment:'sales',x:14,y:6},
+ treasury:{name:'Treasury',ledgerDepartment:'treasury',x:4,y:8},
+ it:{name:'IT',ledgerDepartment:'it',x:8,y:8},
+ marketing:{name:'Marketing',ledgerDepartment:'marketing',x:13,y:8},
+ boardroom:{name:'Boardroom',x:8,y:4,finalOnly:true}
 };
 
 const AUDIT_SPACES=new Set(['5,4','10,4','5,8','10,8']);
@@ -374,7 +374,7 @@ function createGame(){
  showScreen('lobby');
 }
 function makePlayer(name,host,index){
- return {name,host,color:COLORS[index],x:1,y:4,room:null,hand:[],notebookMarks:{},eliminated:false};
+ return {name,host,color:COLORS[index],x:2,y:4,room:null,hand:[],notebookMarks:{},eliminated:false};
 }
 function addPlayer(){
  if(players.length>=8)return;
@@ -419,7 +419,7 @@ function makeDeck(){
 function startGame(){
  if(players.length<2)return;
  players=shuffle(players);
- players.forEach(p=>{p.eliminated=false;p.x=1;p.y=4;p.room=null});
+ players.forEach(p=>{p.eliminated=false;p.x=2;p.y=4;p.room=null});
  makeDeck();
  activePlayer=0;
  hasRolled=false;movementLeft=0;turnUsed=false;diceValue=0;currentRoom=null;gameOver=false;gameEnding=null;
@@ -437,18 +437,18 @@ function buildBoard(){
  const board=$('board');
  board.querySelectorAll('.hall-space').forEach(tile=>tile.remove());
  hallwayNodes=[];
- for(let x=1;x<=14;x++){hallwayNodes.push({x,y:4},{x,y:8})}
- for(let y=4;y<=8;y++){hallwayNodes.push({x:1,y},{x:14,y})}
+ for(let x=2;x<=15;x++){hallwayNodes.push({x,y:4},{x,y:8})}
+ for(let y=4;y<=8;y++){hallwayNodes.push({x:2,y},{x:3,y},{x:14,y},{x:15,y})}
  hallwayNodes=hallwayNodes.filter((n,i,a)=>a.findIndex(v=>v.x===n.x&&v.y===n.y)===i);
  hallwayNodes.forEach(n=>{
   const key=`${n.x},${n.y}`,tile=document.createElement('button');
   tile.className='hall-space';tile.id=`space-${n.x}-${n.y}`;
   tile.dataset.x=n.x;tile.dataset.y=n.y;
   tile.title='Hallway movement space';
-  tile.onclick=()=>moveTo(n.x,n.y);
+  tile.onclick=()=>{const p=players[activePlayer];if(hasRolled&&p&&p.x===n.x&&p.y===n.y&&!p.room&&movementLeft>0){const entry=Object.entries(ROOMS).find(([id,r])=>r.x===n.x&&r.y===n.y);if(entry){if(entry[0]==='boardroom')enterBoardroom();else enterRoom(entry[0]);return;}}moveTo(n.x,n.y)};
   if(AUDIT_SPACES.has(key)){tile.classList.add('audit');tile.textContent='?';tile.title='Audit Twist space'}
-  else if(key==='7,4'){tile.innerHTML='<span class="entrance-mark">BR</span>';tile.title='Boardroom entrance'}
-  else if(Object.entries(ROOMS).some(([id,r])=>id!=='boardroom'&&`${r.x},${r.y}`===key)){tile.innerHTML='<span class="entrance-mark">↕</span>';tile.title='Department entrance'}
+  else if(key==='8,4'){tile.innerHTML='<span class="entrance-mark">BR</span>';tile.title='Boardroom entrance — click again to enter'}
+  else if(Object.entries(ROOMS).some(([id,r])=>id!=='boardroom'&&`${r.x},${r.y}`===key)){tile.innerHTML='<span class="entrance-mark">↕</span>';tile.title='Department entrance — click again to enter'}
   else tile.textContent='·';
   tile.style.gridColumn=n.x;tile.style.gridRow=n.y;
   board.appendChild(tile);
@@ -470,7 +470,7 @@ function distancesFrom(start){
 }
 function rollDice(){
  const player=players[activePlayer];
- if(hasRolled||responsePhase||gameOver||player.eliminated)return;
+ if(hasRolled||responsePhase)return;
  const leavingRoom=!!player.room;
  diceValue=Math.floor(Math.random()*6)+1;
  hasRolled=true;turnUsed=true;
@@ -500,7 +500,7 @@ function showLegalMoves(){
  if(current)current.classList.add('current');
 }
 function moveTo(x,y){
- if(!hasRolled||movementLeft<=0||players[activePlayer].room||gameOver)return;
+ if(!hasRolled||movementLeft<=0||players[activePlayer].room)return;
  const player=players[activePlayer];
  const distances=distancesFrom({x:player.x,y:player.y});
  const distance=distances.get(`${x},${y}`);
@@ -592,12 +592,13 @@ function showEndGameScreen(){
 function startNewGameSamePlayers(){
  if(debriefInterval){clearInterval(debriefInterval);debriefInterval=null;}
  closeModal();
- players.forEach(player=>{player.eliminated=false;player.hand=[];player.notebookMarks={};player.room=null;player.x=1;player.y=4});
+ players.forEach(player=>{player.eliminated=false;player.hand=[];player.notebookMarks={};player.room=null;player.x=2;player.y=4});
  startGame();
 }
 
 function renderTokens(){
  document.querySelectorAll('.token').forEach(t=>t.remove());
+ hallwayNodes.forEach(n=>{const tile=$(`space-${n.x}-${n.y}`);if(!tile)return;const key=`${n.x},${n.y}`;if(AUDIT_SPACES.has(key)){tile.textContent='?';tile.title='Audit Twist space'}else if(key==='8,4'){tile.textContent='BR';tile.title='Boardroom entrance'}else if(Object.entries(ROOMS).some(([id,r])=>id!=='boardroom'&&`${r.x},${r.y}`===key)){tile.textContent='↕';tile.title='Department entrance'}else{tile.textContent='·';tile.title='Hallway movement space'}});
  players.forEach((p,i)=>{
   if(p.room)return;
   const tile=$(`space-${p.x}-${p.y}`);
@@ -609,9 +610,13 @@ function renderTokens(){
  });
  Object.keys(ROOMS).forEach(id=>{
   const button=$(`enter-${id}`),p=players[activePlayer],room=ROOMS[id];
-  if(!button)return;
-  button.disabled=!hasRolled||!!p.room||p.x!==room.x||p.y!==room.y||movementLeft<1;
-  button.style.display=button.disabled?'none':'block';
+  if(button)button.style.display='none';
+  const tile=$(`space-${room.x}-${room.y}`);
+  if(tile&&hasRolled&&!p.room&&p.x===room.x&&p.y===room.y&&movementLeft>=1){
+   tile.classList.add('legal');
+   tile.innerHTML=`<span class="entrance-mark">${id==='boardroom'?'ENTER BR':'ENTER'}</span>`;
+   tile.title=`Click to enter ${room.name}`;
+  }
  });
 }
 
@@ -630,8 +635,7 @@ function getMark(player,card){
  if(isOwned(player,card))return 'eliminated';
  return player.notebookMarks[`${card.category}|${card.name}`]||'unmarked';
 }
-function cycleMark(encodedKey){
- const key=decodeURIComponent(encodedKey);
+function cycleMark(key){
  const player=players[activePlayer];
  const card=allNotebookCards().find(c=>`${c.category}|${c.name}`===key);
  if(!card||isOwned(player,card))return;
@@ -659,7 +663,7 @@ function renderNotebook(player){
     const owned=isOwned(player,card);
     const mark=status==='possible'?'●':status==='eliminated'?'×':'';
     return `<button type="button" class="notebook-row ${status}" ${owned?'disabled':''}
-     onclick="cycleMark('${encodeURIComponent(key)}')"
+     data-card-key="${escapeHTML(key)}"
      title="${owned?'You hold this card. It is automatically eliminated.':'Click to cycle between unmarked, possible, and eliminated.'}">
      <span class="notebook-name">${escapeHTML(card.name)}${owned?' <span class="owned-label">(in your hand)</span>':''}</span>
      ${card.meta?`<span class="notebook-meta">${escapeHTML(card.meta)}</span>`:''}
@@ -688,35 +692,36 @@ function renderEvidencePanel(){
   }).join('')||'<p class="small-muted">No cards assigned.</p>';
   return;
  }
- if(evidenceTab==='notebook'){panel.innerHTML=renderNotebook(player);return}
+ if(evidenceTab==='notebook'){panel.innerHTML=renderNotebook(player);panel.querySelectorAll('.notebook-row:not(:disabled)').forEach(row=>row.addEventListener('click',()=>cycleMark(row.dataset.cardKey)));return}
  if(evidenceTab==='log'){
   panel.innerHTML=investigationLog.slice().reverse().map(item=>`<div class="evidence-item">${escapeHTML(item)}</div>`).join('');
   return;
  }
  panel.innerHTML=players.map((p,i)=>`<div class="player-card ${i===activePlayer?'active-player':''}">
   <span class="player-dot" style="background:${p.color}"></span>${escapeHTML(p.name)}
-  ${p.host?'(Host)':''}${p.eliminated?' — Eliminated':''}${i===activePlayer?' — Active Player':''}
+  ${p.host?'(Host)':''}${p.eliminated?' — Eliminated (responds only)':''}${i===activePlayer?' — Active Player':''}
  </div>`).join('');
-}
-function renderGame(){
+}function renderGame(){
  const p=players[activePlayer];
- $('turn-message').textContent=`${p.name}'s turn${p.host?' — Host':''}`;
+ $('turn-message').textContent=p.eliminated?`${p.name} — Eliminated (responds only)`:`${p.name}'s turn${p.host?' — Host':''}`;
  renderEvidencePanel();renderTokens();updateTurnControls();
 }
 function updateTurnControls(){
  const p=players[activePlayer];
  if(!p)return;
- $('roll-button').disabled=hasRolled||!!responsePhase||gameOver||p.eliminated;
+ const disabled=!!p.eliminated||gameOver;
+ $('roll-button').disabled=hasRolled||!!responsePhase||disabled;
  $('roll-button').textContent=p.room?'Roll to Leave':'Roll the Die';
- $('stay-button').style.display=p.room&&!hasRolled&&!p.eliminated?'block':'none';
- $('stay-button').disabled=hasRolled||p.eliminated;
+ $('stay-button').style.display=p.room&&!hasRolled?'block':'none';
+ $('stay-button').disabled=hasRolled||disabled;
+ $('stay-button').textContent=p.room==='boardroom'?'Make Final Accusation':'Stay & Make a Suggestion';
  $('end-turn-button').disabled=!turnUsed||!!responsePhase||gameOver;
 }
 function stayAndSuggest(){
  const p=players[activePlayer];
  if(!p.room||hasRolled||p.eliminated||gameOver)return;
- if(p.room==='boardroom'){openFinalAccusation();return;}
  turnUsed=true;
+ if(p.room==='boardroom'){openFinalAccusation();return;}
  $('room-status').textContent=`You chose to stay in ${ROOMS[p.room].name}. Make another suggestion without rolling.`;
  updateTurnControls();
  openSuggestion(p.room);
@@ -766,7 +771,7 @@ function updateSuggestionForm(){
  fields.forEach(([selectId,descriptionId,items])=>{
   const value=$(selectId).value;
   const item=items.find(i=>i.name===value);
-  $(descriptionId).textContent=item?item.description+(item.department&&selectId==='s-suspect'?` Department: ${item.department}.`:''):'Choose an option to view its description.';
+  $(descriptionId).textContent=item?item.description+(item.department&&selectId==='s-suspect'?` Department: ${item.department}.`):'Choose an option to view its description.';
  });
  $('submit-suggestion').disabled=!fields.every(([id])=>$(id).value);
 }
